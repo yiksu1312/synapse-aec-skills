@@ -1,12 +1,16 @@
 # SYNAPSE AEC Skills
 
-[English](README.md) · [Public Alpha 0.10.2a2](docs/alpha.md) · [下载](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a2) · [持续集成](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
+[English](README.md) · [Public Alpha 0.10.2a3](docs/alpha.md) · [下载](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a3) · [持续集成](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
 
 用 6 个技能和一个本地命令行工具，从图纸中找出详图引用，对照图面纠正编号，再反查哪些页面引用了该详图。
 
 **仅供人工辅助复核。真人盲审完成 0/8 页、0/310 个候选。** PASS 只表示当前记录匹配。漏识别、台账不全和过期文字层都可能掩盖错误。请由专业人员核对原图，不能据此认定图纸合规、施工放行或审图完成。
 
 ![用虚构图纸纠正编号并反查引用](docs/review.gif)
+
+## 界面语言
+
+图纸复核、立面索引和视图范围三个离线页面每次打开时默认显示英文。点击页头的 **中文** 切换到中文，点击 **English** 切回英文。切换时会保留当前编辑和选择，关闭前请导出记录。旧 HTML 保留原来的界面，升级后请使用新输出目录重新生成。
 
 ## 跑通两页示例
 
@@ -51,7 +55,7 @@ synapse-aec locate-heads --focus-plus --pdf examples/pdf/willow.pdf --page 1 --r
 
 ## 已知失败与评测边界
 
-真实图纸采用模型辅助标注的银标。公开包提供合成样例、测试与[部分汇总](benchmarks/summary.json)，不分发实际评测图纸、裁片或原始标注。本次打包仅复跑下表的 8 页开发集，其余是历史结果。
+真实图纸采用模型辅助标注的银标。公开包提供合成样例、测试与[部分汇总](benchmarks/summary.json)，不分发实际评测图纸、裁片或原始标注。下表的 8 页开发集在 0.10.2a2 发布时复跑，其余是历史结果。本次界面更新沿用相同的 7 份模型参数。
 
 | 范围 | 结果与限制 |
 |---|---|

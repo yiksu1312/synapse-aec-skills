@@ -1,11 +1,11 @@
 """Self-contained image-based reviewer. No PDF actions or external resources."""
 from base64 import b64encode
 from hashlib import sha256
-from importlib.resources import files
 from io import BytesIO
 import json
 
 from ..adapters.csv_input import InputError
+from .ui import template as ui_template
 from ..registry import sheet_key
 from .feedback import candidates,fingerprint
 
@@ -79,5 +79,5 @@ def render_viewer(doc,path,report,width=1900):
     state=payload(doc,report)
     # Script data must never contain the HTML raw-text terminator.
     encoded=json.dumps(state,ensure_ascii=True,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
-    template=files("synapse_aec.pdf").joinpath("viewer.html").read_text(encoding="utf-8")
+    template=ui_template("viewer.html")
     return template.replace("__JPEG_LIST__",json.dumps(images)).replace("__REVIEW_PAYLOAD__",encoded)

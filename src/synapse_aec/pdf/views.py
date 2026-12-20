@@ -3,8 +3,8 @@
 import json
 from base64 import b64encode
 from hashlib import sha256
-from importlib.resources import files
 from ..adapters.csv_input import InputError
+from .ui import template as ui_template
 from ..registry import sheet_key
 from .models import Extraction
 from .locator import dependencies
@@ -128,7 +128,7 @@ def suggest_views(pdf, extraction, pages):
         if isinstance(exc, InputError):
             raise
         raise InputError("View segmentation failed.") from exc
-    viewer = files(__package__).joinpath("views.html").read_text(encoding="utf8")
+    viewer = ui_template("views.html")
     data = json.dumps(dict(**payload, images=images), allow_nan=False).replace(
         "<", "\\u003c"
     )

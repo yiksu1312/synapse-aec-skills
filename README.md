@@ -1,6 +1,6 @@
 # SYNAPSE AEC Skills
 
-[中文](README.zh-CN.md) · [Public Alpha 0.10.2a2](docs/alpha.md) · [Downloads](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a2) · [CI](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
+[中文](README.zh-CN.md) · [Public Alpha 0.10.2a3](docs/alpha.md) · [Downloads](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a3) · [CI](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
 
 Find a detail reference in a drawing, check it against the visible sheet, save a correction and trace every extracted reference to that detail. Six skill guides work with one local Python CLI.
 
@@ -8,7 +8,9 @@ Find a detail reference in a drawing, check it against the visible sheet, save a
 
 ![Correcting 8/L-501 to 3/L-501 on the plan and opening the detail on page two](docs/review-en.gif)
 
-*The walkthrough uses English labels. The 0.10.2a2 viewer ships with Chinese labels.*
+## Viewer language
+
+The drawing, elevation and view-boundary reviewers open in English. Select **中文** in the header to switch to Chinese, then **English** to switch back. The switch keeps your edits and selections on the current page. Export before closing. Previously generated HTML files still use their original interface. After upgrading, generate new files in a fresh output folder.
 
 ## Try a two-page drawing
 
@@ -53,7 +55,7 @@ Follow the linked files directly or copy the desired skill directories into your
 
 ## What the numbers cover
 
-The real-sheet counts use model-assisted reference labels, sometimes called silver labels. Independent human review is **0/8 pages and 0/310 candidates**. The examples and tests are public. The real drawings, crops and full evaluation records are excluded. Only the development replay below was repeated for this packaging pass.
+The real-sheet counts use model-assisted reference labels, sometimes called silver labels. Independent human review is **0/8 pages and 0/310 candidates**. The examples and tests are public. The real drawings, crops and full evaluation records are excluded. The eight development pages were replayed for 0.10.2a2. This interface update uses the same seven models.
 
 | Scope | Observed result | Caveat |
 |---|---|---|

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>SYNAPSE · 图纸复核</title>
+<title data-zh-text="SYNAPSE · 图纸复核">SYNAPSE · Drawing review</title>
 <style>
 *{box-sizing:border-box}body{--ink:#183240;--muted:#526878;--line:#d8e1e4;--teal:#006d64;margin:0;background:#f7f9fa;color:var(--ink);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:white;padding:8px 10px;min-width:0}button{cursor:pointer;font-weight:550}button:not(:disabled):hover{background:#e6f3f2;color:#005850}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #edb14d}button:disabled{opacity:.47;cursor:default}.primary{background:var(--teal);border-color:var(--teal);color:white}button[aria-pressed=true]{background:#d6f0ed;border-color:#158478;color:#00574e}h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:15px}small,.sub{font-size:12px;color:var(--muted)}header,.strip,.tools,.flex,.foot,.rowTop,.identity{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}.identity{gap:14px}header{padding:14px 22px;background:#102e3c;color:white;gap:16px}header b{letter-spacing:2px;font-size:16px}header .file{color:#c3d7df;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}header button{background:#254754;border-color:#3f5d69}header button.primary{background:#78e1c5;color:#103e3a}header span{font-size:13px}.strip{padding:12px 22px;gap:13px;background:white;border-bottom:1px solid var(--line)}.strip span{color:var(--muted)}.strip b{font-size:17px;font-variant-numeric:tabular-nums}.strip .labels{font-size:12px;border-left:1px solid var(--line);padding-left:16px}.layout{display:grid;grid-template-columns:265px minmax(0,1fr) 295px;min-height:610px;height:calc(100dvh - 126px)}aside,.panel{background:white;min-height:0;overflow:auto}aside{border-right:1px solid var(--line);display:flex;flex-direction:column}.filters{padding:17px 15px 9px;display:grid;gap:9px}.filters input,select,textarea{width:100%}#queue{padding:0 10px 12px;overflow:auto}.item{width:100%;text-align:left;margin-top:5px;display:block;border:1px solid transparent;border-bottom-color:#e3e9ed;padding:11px;background:white}.item b,.mono{font:600 14px ui-monospace,monospace;letter-spacing:.15px}.item .sub{display:block;margin-top:5px;font-weight:400}.item .selected{font-size:12px;color:#056458}.item[aria-current=true]{background:#ebf7f5;border:1px solid #18857b}.rowTop{justify-content:space-between}.chip{display:inline-block;font-weight:650;font-size:12px;border-radius:4px;padding:3px 7px;background:#e5edf2;color:#4b6378}.FAIL{background:#ffebe3;color:#ae391d;--edge:#d34221}.PASS{background:#dcf3ea;color:#006556;--edge:#008372}.REVIEW{background:#feefcd;color:#935908;--edge:#b66a00}.UNKNOWN{background:#e2ebfa;color:#395783;--edge:#3866b0}.panel{border-left:1px solid var(--line);padding:18px;overflow-wrap:anywhere}.chunk{border-top:1px solid var(--line);padding:15px 0;display:grid;gap:10px}.chunk:first-child{border:0;padding-top:0}.panel .pair{font:650 24px ui-monospace,monospace;letter-spacing:-1px}.panel p{font-size:13px}.panel input{width:100%}.panel textarea{resize:vertical;height:66px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.panel .sub{line-height:1.6}.tools,.foot{background:white;padding:12px;gap:6px}.tools{border-bottom:1px solid var(--line)}.tools button,.tools select{font-size:13px;padding:7px 9px}.tools select{max-width:220px;flex:1;min-width:92px}.foot{font-size:12px;border-top:1px solid var(--line);justify-content:space-between}.desk{display:flex;flex-direction:column;min-width:0;min-height:0}.viewport{position:relative;flex:1;overflow:hidden;min-height:290px;background-color:#e6ecee;background-image:radial-gradient(#c1cdd1 .85px,transparent .9px);background-size:17px 17px;touch-action:none;cursor:grab}.viewport.drawing{cursor:crosshair}.viewport:active{cursor:grabbing}#paper{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:0 2px 18px #17364226;background:white;user-select:none}#paper img{width:100%;height:100%;display:block;pointer-events:none}.box{padding:0;position:absolute;border:2px solid var(--edge);border-radius:2px;outline:2px solid white;background:transparent;min-width:4px;min-height:4px;transform:none}.box.focus{border-width:3px;outline:2px solid white;box-shadow:0 0 0 4px var(--edge);z-index:3;background:#ffc8752b}.box.focus:before{content:attr(data-tag);position:absolute;bottom:calc(100% + 7px);left:-7px;font:bold 12px monospace;color:white;padding:4px 6px;background:var(--edge);white-space:nowrap;border-radius:3px}.box.ghost{border-style:dashed;pointer-events:none}.box.manual{--edge:#7e4eaf}.tip{padding:11px 13px;background:#fff5df;color:#70470e;font-size:12px;border-bottom:1px solid #e3d6b9}.tip:empty{display:none}#msg{color:#14665d;min-height:18px}#msg.error{color:#ae391d}#count{font:12px monospace;color:#a9e3d5}#dest{display:grid;gap:6px}.empty{padding:16px;color:#657c88}.small{font-size:12px}.wrap{overflow-wrap:anywhere}.smallBtn{padding:5px 8px;font-size:12px}.danger{color:#a7381b}
 @media(min-width:1650px){.layout{grid-template-columns:310px minmax(0,1fr) 320px}}
@@ -12,72 +12,115 @@
 @media(max-width:860px){header{padding:11px 13px;gap:7px}header .file{order:3;flex-basis:100%}.identity{gap:8px}header button{font-size:12px;padding:6px 8px}.strip{font-size:12px}.strip .labels{border:0;padding-left:0}.layout{display:flex;flex-direction:column;height:auto}.desk{order:1}.viewport{height:46vh;flex:none;min-height:245px}.panel{order:2;border-top:1px solid var(--line);padding:15px}aside{order:3;height:405px;border-top:1px solid var(--line)}.chunk{padding:12px 0}.tools{gap:4px}.tools select{max-width:none}.tools button{padding:7px 8px}.panel .pair{font-size:21px}.filters{grid-template-columns:1fr 1fr}.filters .rowTop{grid-column:1/-1}#queue{display:grid;grid-template-columns:1fr 1fr;gap:3px}.item{padding:7px}.item b{font-size:13px}.item .sub{font-size:11px}.tools button#fit{display:none}.strip b{font-size:14px}.foot{padding:8px}.panel .chunk:first-child{gap:6px}.identity h1{display:none}}
 select,.tools select{min-height:40px;height:40px;line-height:38px;padding:0 24px 0 9px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#315064 50%),linear-gradient(135deg,#315064 50%,transparent 50%);background-position:right 14px center,right 9px center;background-size:5px 5px;background-repeat:no-repeat}.strip .labels,.strip .chip{white-space:nowrap}
 @media(max-width:860px){.strip .grow{display:none}.tools select{flex-basis:100%}.tools .grow{flex:1}.strip{gap:6px}.strip .chip{padding:3px 5px}.strip .labels{font-size:11px}}
+#language{font:600 13px/1.5 system-ui,sans-serif;background:transparent;color:#b2f4e8;border:1px solid #6b9a9e;border-radius:6px;padding:7px 11px;white-space:nowrap}
+#language:hover{background:#235154;color:white}
+#language:focus-visible{outline:3px solid #edb14d;outline-offset:2px}
+.layout{grid-template-columns:235px minmax(0,1fr) 290px}
+.panel{padding:16px}.chunk{gap:8px;padding:12px 0}.panel textarea{height:58px}
+.panel .actions button{padding:7px}.panel .sub{line-height:1.4}.tools select{max-width:195px}
+@media(min-width:1650px){.layout{grid-template-columns:310px minmax(0,1fr) 320px}}
+@media(max-width:1110px){.layout{grid-template-columns:215px minmax(0,1fr) 248px}.panel{padding:12px}}
+@media(max-width:860px){.tools select{max-width:none}header .file{flex:1 0 100%}.panel{padding:15px}}
+@media(max-width:540px){header .identity{flex:1 0 40%}#count{order:1}#language{padding:5px 8px}.tools button{font-size:12px;padding:6px}.filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="identity"><b>SYNAPSE</b><h1>图纸复核</h1></div><span class="grow file" id="file"></span><span id="count"></span><button id="load">导入记录</button><input type="file" id="import" accept=".json" hidden><button class="primary" id="save">导出记录</button></header>
+<header><div class="identity"><b>SYNAPSE</b><h1 data-zh-text="图纸复核">Drawing review</h1></div><span class="grow file" id="file"></span><span id="count"></span><button id="language" type="button" lang="zh-CN" title="Switch to Chinese">中文</button> <button id="load" data-zh-text="导入记录">Import review</button><input type="file" id="import" accept=".json" hidden><button class="primary" id="save" data-zh-text="导出记录">Export review</button></header>
 <div class="strip" id="stats"></div>
 <main class="layout">
-<aside><div class="filters"><div class="rowTop"><h2>引用清单</h2><small id="results"></small></div>
-<input id="find" type="search" placeholder="搜索图号、详图或编号" aria-label="搜索引用">
-<select id="filter" aria-label="筛选清单"><option value="">全部记录</option><option value="FAIL">发现问题</option><option value="UNKNOWN">证据不足</option><option value="REVIEW">待人工复核</option><option value="PASS">存在匹配项</option><option value="todo">未处理</option><option value="done">已有记录</option></select></div><div id="queue"></div></aside>
+<aside><div class="filters"><div class="rowTop"><h2 data-zh-text="引用清单">References</h2><small id="results"></small></div>
+<input id="find" type="search" placeholder="Search sheets or details" data-zh-placeholder="搜索图号、详图或编号" aria-label="Search references" data-zh-aria-label="搜索引用">
+<select id="filter" aria-label="Filter references" data-zh-aria-label="筛选清单"><option value="" data-zh-text="全部记录">All references</option><option value="FAIL" data-zh-text="发现问题">Issues</option><option value="UNKNOWN" data-zh-text="证据不足">Insufficient evidence</option><option value="REVIEW" data-zh-text="待人工复核">Needs review</option><option value="PASS" data-zh-text="存在匹配项">Matches</option><option value="todo" data-zh-text="未处理">Unreviewed</option><option value="done" data-zh-text="已有记录">Reviewed</option></select></div><div id="queue"></div></aside>
 <section class="desk">
-<div class="tools"><select id="pages" aria-label="图纸页码"></select><button id="back">返回来源</button><span class="grow"></span><button id="minus" aria-label="缩小">−</button><button id="fit">全图</button><button id="plus" aria-label="放大">＋</button><button id="locate">定位</button><button id="draw" aria-pressed="false">框选漏项</button></div>
+<div class="tools"><select id="pages" aria-label="Page" data-zh-aria-label="图纸页码"></select><button id="back" data-zh-text="返回来源">Back to source</button><span class="grow"></span><button id="minus" aria-label="Zoom out" data-zh-aria-label="缩小">−</button><button id="fit" data-zh-text="全图">Fit page</button><button id="plus" aria-label="Zoom in" data-zh-aria-label="放大">＋</button><button id="locate" data-zh-text="定位">Locate</button><button id="draw" aria-pressed="false" data-zh-text="框选漏项">Add missing</button></div>
 <div class="tip" id="warning"></div>
-<div class="viewport" id="view"><div id="paper"><img id="photo" alt="图纸预览" draggable="false"><div id="marks"></div></div></div>
-<div class="foot"><span id="position"></span><span id="scale"></span><span>拖动平移 · 滚轮缩放</span></div>
+<div class="viewport" id="view"><div id="paper"><img id="photo" alt="Drawing preview" data-zh-alt="图纸预览" draggable="false"><div id="marks"></div></div></div>
+<div class="foot"><span id="position"></span><span id="scale"></span><span data-zh-text="拖动平移 · 滚轮缩放">Drag to pan · Scroll to zoom</span></div>
 </section>
 <section class="panel">
-<div class="chunk"><div class="rowTop"><h2 id="heading">当前引用</h2><span id="status"></span></div><div class="pair" id="pair"></div><p id="rule"></p><small id="meta"></small><div id="dest"></div><button id="related">查看相同目标</button></div>
-<div class="chunk"><div class="rowTop"><h2>复核决定</h2><button class="smallBtn" id="clear">撤销这条</button></div>
-<div class="actions"><button data-act="confirm">确认抄录</button><button data-act="correct">纠正编号</button><button data-act="reject" class="danger">排除误报</button><button data-act="defer">待查</button></div>
-<input id="entry" aria-label="修正后的引用" placeholder="详图号/图号，例如 03/L-501" maxlength="48" hidden>
-<textarea id="note" maxlength="400" aria-label="复核依据" placeholder="填写复核依据，纠正、排除及补录时必填"></textarea>
-<button id="commit" class="primary">保存这条决定</button>
-<div class="flex"><button class="grow" id="prev">上一条</button><button class="grow" id="next">下一条</button></div>
+<div class="chunk"><div class="rowTop"><h2 id="heading" data-zh-text="当前引用">Current reference</h2><span id="status"></span></div><div class="pair" id="pair"></div><p id="rule"></p><small id="meta"></small><div id="dest"></div><button id="related" data-zh-text="查看相同目标">Find related references</button></div>
+<div class="chunk"><div class="rowTop"><h2 data-zh-text="复核决定">Review decision</h2><button class="smallBtn" id="clear" data-zh-text="撤销这条">Undo</button></div>
+<div class="actions"><button data-act="confirm" data-zh-text="确认抄录">Confirm</button><button data-act="correct" data-zh-text="纠正编号">Correct ID</button><button data-act="reject" class="danger" data-zh-text="排除误报">Dismiss</button><button data-act="defer" data-zh-text="待查">Defer</button></div>
+<input id="entry" aria-label="Corrected reference" data-zh-aria-label="修正后的引用" placeholder="Detail/sheet, e.g. 03/L-501" data-zh-placeholder="详图号/图号，例如 03/L-501" maxlength="48" hidden>
+<textarea id="note" maxlength="400" aria-label="Review note" data-zh-aria-label="复核依据" placeholder="Explain any correction, dismissal or addition." data-zh-placeholder="填写复核依据，纠正、排除及补录时必填"></textarea>
+<button id="commit" class="primary" data-zh-text="保存这条决定">Save decision</button>
+<div class="flex"><button class="grow" id="prev" data-zh-text="上一条">Previous</button><button class="grow" id="next" data-zh-text="下一条">Next</button></div>
 <div id="msg" role="status"></div></div>
-<div class="sub">确认抄录只说明图上确实这样写。原始判定不会随编辑改变。导出记录后运行 apply-review 重新检查。当前编辑仅保存在内存中。</div>
+<div class="sub" data-zh-text="确认抄录只说明图上确实这样写。原始判定不会随编辑改变。导出记录后运行 apply-review 重新检查。当前编辑仅保存在内存中。">Confirm only what you see on the sheet. Export before closing. Run apply-review to update results.</div>
 </section>
 </main>
 <script type="application/json" id="records">__REVIEW_PAYLOAD__</script>
 <script type="application/json" id="images">__JPEG_LIST__</script>
 <script>
 'use strict';
+__LANGUAGE_JS__
 const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node};
 const data=JSON.parse($('records').textContent),images=JSON.parse($('images').textContent);
 $('images').remove();$('records').remove();
-const statusNames={FAIL:'问题',PASS:'匹配',UNKNOWN:'未知',REVIEW:'待复核'};
+const statusNames={FAIL:['Issues','问题'],PASS:['Match','匹配'],UNKNOWN:['Unknown','未知'],REVIEW:['Review','待复核']};
 const arrow=r=>({up:'↑',down:'↓',left:'←',right:'→'}[r.direction]||'');
-const rules={ELEVATION_WEAK:'立面轮廓不完整或对比度偏低，请核对方向与编号。',SHEET_MISSING:'已确认的图纸目录中找不到目标图号。',DETAIL_MISSING:'目标图纸存在，但已确认的完整详图目录缺少该编号。',REF_FOUND:'目标图纸和详图编号均有对应记录。仍需确认设计意图。',INDEX_INCOMPLETE:'目标图纸的详图目录尚未确认完整。',REGISTER_INCOMPLETE:'图纸目录不完整，暂时不能认定缺图。',POSSIBLE_LEGEND:'可能是图例中的示例，请核对。',BELOW_THRESHOLD:'分数低于自动判定门槛，请核对圆形索引。',PATCH_REVIEW:'图像分类器建议复核。此项未计入自动判定。',RISER_TEXT:'仅识别到竖向系统的三行文字，图形有待确认。',CALLOUT_UNRESOLVED:'编号无法可靠读取，请核对原图。',AMBIGUOUS_SHEET:'图号重复或版次不清。',MANUAL:'手动补录框，请输入图面上的完整编号。'};
-const actions={confirm:'确认抄录',correct:'已纠正',reject:'已排除',defer:'待查',add:'已补录'};
+const rules={
+ "ELEVATION_WEAK": ["Check the direction and ID. The elevation outline is faint or incomplete.", "立面轮廓不完整或对比度偏低，请核对方向与编号。"],
+ "SHEET_MISSING": ["The target sheet is missing from the verified register.", "已确认的图纸目录中找不到目标图号。"],
+ "DETAIL_MISSING": ["The target sheet exists, but its verified index does not list this detail.", "目标图纸存在，但已确认的完整详图目录缺少该编号。"],
+ "REF_FOUND": ["The sheet and detail match. Check the design intent.", "目标图纸和详图编号均有对应记录。仍需确认设计意图。"],
+ "INDEX_INCOMPLETE": ["The detail index for the target sheet may be incomplete.", "目标图纸的详图目录尚未确认完整。"],
+ "REGISTER_INCOMPLETE": ["The sheet register is incomplete. Check the original before reporting a missing sheet.", "图纸目录不完整，暂时不能认定缺图。"],
+ "POSSIBLE_LEGEND": ["Check whether this symbol is an example in the legend.", "可能是图例中的示例，请核对。"],
+ "BELOW_THRESHOLD": ["Low confidence. Check the circular marker.", "分数低于自动判定门槛，请核对圆形索引。"],
+ "PATCH_REVIEW": ["The image classifier flagged this item for manual review only.", "图像分类器建议复核。此项未计入自动判定。"],
+ "RISER_TEXT": ["Only three lines of riser text were detected. Check the symbol.", "仅识别到竖向系统的三行文字，图形有待确认。"],
+ "CALLOUT_UNRESOLVED": ["The ID is unclear. Check the original drawing.", "编号无法可靠读取，请核对原图。"],
+ "AMBIGUOUS_SHEET": ["Check for duplicate sheet IDs or unclear revisions.", "图号重复或版次不清。"],
+ "MANUAL": ["Enter the full reference as printed inside the box.", "手动补录框，请输入图面上的完整编号。"],
+ "NO_REGISTER": ["No sheet register is available.", "暂无图纸目录。"],
+ "SOURCE_UNRESOLVED": ["Check the source sheet ID.", "请核对来源图号。"],
+ "AMBIGUOUS_DETAIL": ["More than one detail has this ID.", "存在重复的详图编号。"],
+ "CALLOUT_CONFLICT": ["The callout readings disagree. Check the original.", "索引读数不一致，请核对原图。"]
+};
+const actions={confirm:['Confirmed','确认抄录'],correct:['Corrected','已纠正'],reject:['Dismissed','已排除'],defer:['Deferred','待查'],add:['Added','已补录']};
 const byId=new Map(data.rows.map(r=>[r.id,r])),decisions=new Map();
 let current=null,page=1,zoom=1,px=0,py=0,draw=false,drag=null,choice='',dirty=false,shown=[],targetBox=null,serial=1,exact='';
 const pairOf=r=>(r.detail||'?')+'/'+r.sheet;
 const entries=()=>[...byId.values()];
 const src=n=>data.pages[n-1];
 const rank={FAIL:0,REVIEW:1,UNKNOWN:2,PASS:3};
-const say=(s,bad=false)=>{$('msg').textContent=s;$('msg').className=bad?'error':''};
-const chip=s=>el('span',statusNames[s],'chip '+s);
+let message=['',''];
+function say(labels,bad=false){
+ message=labels;
+ $('msg').textContent=tr(...message);
+ $('msg').className=bad?'error':'';
+}
+function reviewError(en,zh){
+ return Object.assign(new Error(tr(en,zh)),{labels:[en,zh]});
+}
+const chip=s=>el('span',tr(...statusNames[s]),'chip '+s);
 $('file').textContent=data.file;
-for(const [i,p] of data.pages.entries())$('pages').add(new Option((i+1)+' · '+(p.sheet||'未识别')+' '+p.title,i+1));
+function summary(){
+$('pages').replaceChildren();
+$('stats').replaceChildren();
+for(const [i,p] of data.pages.entries())$('pages').add(new Option((i+1)+' · '+(p.sheet||tr('Unidentified','未识别'))+' '+p.title,i+1));
 for(const s of Object.keys(rank)){
  const label=chip(s);label.append('  '+data.rows.filter(r=>r.status===s).length);$('stats').append(label);
 }
-$('stats').append(el('span',data.pages.length+' 页 · '+(data.full?'目录已确认':'目录未完全确认'),'labels'),el('span','原始检查结果 · 离线文件','grow labels'));
+$('stats').append(el('span',data.pages.length+tr(data.pages.length===1?' page · ':' pages · ',' 页 · ')+(data.full?tr('Register verified','目录已确认'):tr('Register unverified','目录未完全确认')),'labels'),el('span',tr('Original results · Offline','原始检查结果 · 离线文件'),'grow labels'));
+$('pages').value=String(page);
+}
+summary();
 function rect(node,b){Object.assign(node.style,{left:b[0]*100+'%',top:b[1]*100+'%',width:(b[2]-b[0])*100+'%',height:(b[3]-b[1])*100+'%'})}
 function list(){
  const q=$('find').value.trim().toUpperCase(),filter=$('filter').value;
  shown=entries().filter(r=>(!filter||filter===r.status||(filter==='todo'&&!decisions.has(r.id))||(filter==='done'&&decisions.has(r.id)))&&
  (exact?pairOf(r)===exact:!q||[pairOf(r),r.id,r.source,r.rule,decisions.get(r.id)?.value].join(' ').toUpperCase().includes(q))).sort((a,b)=>rank[a.status]-rank[b.status]||a.page-b.page);
- $('count').textContent=decisions.size+' 条已记录';$('results').textContent=shown.length+' / '+byId.size;
+ $('count').textContent=decisions.size+tr(' saved',' 条已记录');$('results').textContent=shown.length+' / '+byId.size;
  $('queue').replaceChildren();
- if(!shown.length)$('queue').append(el('p','此筛选下没有记录。','empty'));
+ if(!shown.length)$('queue').append(el('p',tr('No matching references.','此筛选下没有记录。'),'empty'));
  const frag=document.createDocumentFragment();
  for(const r of shown){
   const b=el('button','','item'),line=el('div','','rowTop'),d=decisions.get(r.id);
   b.setAttribute('aria-current',String(current===r));b.dataset.key=r.id;
-  line.append(el('b',arrow(r)+' '+(d?.value||pairOf(r))),chip(r.status));b.append(line,el('span',(r.source||'未识别')+' · 第 '+r.page+' 页','sub'));
-  if(d)b.append(el('span',actions[d.action],'selected'));
+  line.append(el('b',arrow(r)+' '+(d?.value||pairOf(r))),chip(r.status));b.append(line,el('span',(r.source||tr('Unidentified','未识别'))+tr(' · Page '+r.page,' · 第 '+r.page+' 页'),'sub'));
+  if(d)b.append(el('span',tr(...actions[d.action]),'selected'));
   b.onclick=()=>{select(r);if(innerWidth<=860)$('view').scrollIntoView({block:'center'})};
   frag.append(b);
  }
@@ -106,19 +149,22 @@ function boxes(){
   $('marks').append(n)
  };
  for(const r of entries())if(r.page===page)mark(r.box,arrow(r)+pairOf(r),r.status,r===current&&!targetBox,r);
- if(targetBox)mark(targetBox,'DETAIL '+current.detail,'PASS ghost',true,null);
+ if(targetBox)mark(targetBox,tr('Detail ','详图 ')+current.detail,'PASS ghost',true,null);
 }
 function pageTo(n,where=null){
  page=n;targetBox=where;setDraw(false);
- const p=src(n);$('pages').value=String(n);
- $('warning').textContent=p.warnings.length?'本页提示 · '+p.warnings.join(' · '):'';
- $('position').textContent=(p.sheet||'未识别')+'   ·   PDF '+n+' / '+images.length;
- $('heading').textContent=current&&page!==current.page?'复核来源 · 第 '+current.page+' 页':'当前引用';
- $('back').disabled=!current||(current.page===page&&!targetBox);
+ pageLabels();
  const image=$('photo');
  image.onload=()=>{if(page===n)center(where)};
  if(image.dataset.page!==String(n)){image.dataset.page=String(n);image.src='data:image/jpeg;base64,'+images[n-1]}else center(where);
  boxes()
+}
+function pageLabels(){
+ const n=page,p=src(n);$('pages').value=String(n);
+ $('warning').textContent=p.warnings.length?tr('Page notes · ','本页提示 · ')+p.warnings.join(' · '):'';
+ $('position').textContent=(p.sheet||tr('Unidentified','未识别'))+'   ·   PDF '+n+' / '+images.length;
+ $('heading').textContent=current&&page!==current.page?tr('Source · Page '+current.page,'复核来源 · 第 '+current.page+' 页'):tr('Current reference','当前引用');
+ $('back').disabled=!current||(current.page===page&&!targetBox);
 }
 function choose(a){
  choice=a;
@@ -126,28 +172,31 @@ function choose(a){
  $('entry').hidden=!['correct','add'].includes(a);
  $('commit').disabled=!a;
 }
-function select(r){
- current=r;list();say('');
+function detailsPanel(r){
  $('dest').replaceChildren();$('related').disabled=!r;$('locate').disabled=!r;$('clear').disabled=!r;
- $('status').replaceChildren();$('note').value='';$('entry').value='';
- if(!r){$('pair').textContent='无可选引用';$('rule').textContent='可切换图纸并框选漏项。';$('meta').textContent='';choose('');pageTo(page);return}
+ $('status').replaceChildren();
+ if(!r){$('pair').textContent=tr('No reference selected','无可选引用');$('rule').textContent=tr('Select a page to add a reference.','可切换图纸并框选漏项。');$('meta').textContent='';return}
  $('status').append(chip(r.status));$('pair').textContent=pairOf(r);
- $('rule').textContent=rules[r.rule]||r.rule;
- $('meta').textContent=r.id+' · '+(r.source||'未识别')+' · PDF '+r.page+(r.direction?' · 立面 '+arrow(r)+' · '+(r.shape==='rectangle'?(r.compact==='vision'?'紧凑矩形 · 视觉分 '+r.visual.toFixed(4):r.compact==='geometry'?'紧凑矩形 · 几何':'矩形框'):r.normalized?'浅色圆框 · 局部对比度':'圆框'):'');
- const d=decisions.get(r.id);
- $('entry').value=d?.value||(r.manual?'':pairOf(r));$('note').value=d?.note||'';
- choose(r.manual?'add':d?.action||'');
+ $('rule').textContent=Object.hasOwn(rules,r.rule)?tr(...rules[r.rule]):r.rule;
+ $('meta').textContent=r.id+' · '+(r.source||tr('Unidentified','未识别'))+' · PDF '+r.page+(r.direction?tr(' · Elevation ',' · 立面 ')+arrow(r)+' · '+(r.shape==='rectangle'?(r.compact==='vision'?tr('Compact rectangle · Visual score ','紧凑矩形 · 视觉分 ')+r.visual.toFixed(4):r.compact==='geometry'?tr('Compact rectangle · Geometry','紧凑矩形 · 几何'):tr('Rectangle','矩形框')):r.normalized?tr('Faint circle · Local contrast','浅色圆框 · 局部对比度'):tr('Circle','圆框')):'');
  const targets=data.pages.map((p,i)=>({...p,n:i+1})).filter(p=>p.sheet===r.sheet&&p.sheet);
- if(targets.length>1)$('dest').append(el('small','存在重复图号，请逐页核对。'));
- if(!targets.length&&!r.manual)$('dest').append(el('small','未定位到唯一目标图纸。'));
+ if(targets.length>1)$('dest').append(el('small',tr('Duplicate sheet IDs. Check each page.','存在重复图号，请逐页核对。')));
+ if(!targets.length&&!r.manual)$('dest').append(el('small',tr('No unique target sheet found.','未定位到唯一目标图纸。')));
  for(const p of targets){
   const details=p.details.filter(v=>v.id===r.detail);
   for(const x of details.length?details:[null]){
-   const b=el('button',(x?'查看详图 '+x.id:'仅查看目标页')+' · '+p.sheet+'  p.'+p.n+' ↗');
+   const b=el('button',(x?tr('View detail ','查看详图 ')+x.id:tr('Open sheet','仅查看目标页'))+' · '+p.sheet+'  p.'+p.n+' ↗');
    b.onclick=()=>pageTo(p.n,x?.box||null);$('dest').append(b);
   }
  }
- if(d)say('已记录 · '+actions[d.action]+'。判定仍按原始提取显示。');
+}
+function select(r){
+ current=r;list();say(['','']);detailsPanel(r);
+ const d=decisions.get(r?.id);
+ $('entry').value=d?.value||(!r||r.manual?'':pairOf(r));$('note').value=d?.note||'';
+ choose(r?.manual?'add':d?.action||'');
+ if(!r){pageTo(page);return}
+ if(d)say(['Saved · '+actions[d.action][0]+'. Original result shown.','已记录 · '+actions[d.action][1]+'。判定仍按原始提取显示。']);
  pageTo(r.page);
  const focus=$('queue').querySelector('[aria-current=true]');
  if(focus&&innerWidth>860)focus.scrollIntoView({block:'nearest'});
@@ -172,8 +221,8 @@ $('view').addEventListener('wheel',e=>{
 },{passive:false});
 function setDraw(value){
  draw=value;$('draw').setAttribute('aria-pressed',String(value));$('view').classList.toggle('drawing',value);
- $('draw').textContent=value?'取消框选':'框选漏项';
- if(value)$('warning').textContent='在图纸上拖出矩形，框住遗漏的完整索引。';
+ $('draw').textContent=value?tr('Cancel','取消框选'):tr('Add missing','框选漏项');
+ if(value)$('warning').textContent=tr('Drag a box around the entire missing reference.','在图纸上拖出矩形，框住遗漏的完整索引。');
  else $('warning').textContent=src(page).warnings.join(' · ')
 }
 $('draw').onclick=()=>setDraw(!draw);
@@ -198,7 +247,7 @@ v.onpointerup=e=>{
  const d=drag;drag=null;
  if(!d.node)return;
  d.node.remove();setDraw(false);
- if(!d.box||d.box[2]-d.box[0]<.003||d.box[3]-d.box[1]<.003){say('框选范围太小，请重试。',true);return}
+ if(!d.box||d.box[2]-d.box[0]<.003||d.box[3]-d.box[1]<.003){say(['Draw a larger box.','框选范围太小，请重试。'],true);return}
  while(byId.has('M-'+serial))serial++;
  const r=addition({id:'M-'+serial++,page,box:d.box});byId.set(r.id,r);select(r);$('entry').focus()
 };
@@ -209,63 +258,72 @@ function addition(d){
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>choose(b.dataset.act));
 const grammar=/^(?:[A-Za-z]?\d{1,4}[A-Za-z]?|[A-Za-z]{1,2})\/[A-Z]{1,5}(?:\d{1,3}\.\d{1,3}\.(?:\d{1,3}|[A-Z])|\d{1,2}[-.]\d{1,4}|[-.]?\d{1,5}(?:[.-]\d{1,3})?)[A-Z]?$/;
 function checkBox(d,items){
- if(d.action==='add'&&items.some(x=>x.id!==d.id&&x.page===d.page&&String(x.box)===String(d.box)))throw Error('同一位置已补录。')
+ if(d.action==='add'&&items.some(x=>x.id!==d.id&&x.page===d.page&&String(x.box)===String(d.box)))throw reviewError('This location has already been added.','同一位置已补录。')
 }
 function validate(d){
- if(!d||!Object.hasOwn(actions,d.action)||typeof d.note!=='string'||d.note.length>400||typeof d.id!=='string')throw Error('记录格式无效');
+ if(!d||!Object.hasOwn(actions,d.action)||typeof d.note!=='string'||d.note.length>400||typeof d.id!=='string')throw reviewError('Invalid review record.','记录格式无效');
  const add=d.action==='add',needs=add||d.action==='correct',r=byId.get(d.id);
  if(add){
-  if(!/^M-[a-zA-Z0-9-]{1,60}$/.test(d.id)||!Number.isInteger(d.page)||!src(d.page)||!Array.isArray(d.box)||d.box.length!==4||d.box.some(v=>!Number.isFinite(v)||v<0||v>1)||d.box[0]>=d.box[2]||d.box[1]>=d.box[3])throw Error('框选位置无效')
- }else if(!r||r.manual||d.page!=null||d.box!=null)throw Error('引用编号或坐标无效');
- if((needs&&(!grammar.test(d.value)||typeof d.value!=='string'))||(!needs&&d.value!=null))throw Error('请按 03/L-501 格式填写可读编号。');
- if(d.action==='confirm'&&!grammar.test(pairOf(r)))throw Error('请先纠正不完整的编号。');
- if(d.action==='correct'&&d.value===pairOf(r))throw Error('编号未变，请选择确认抄录。');
- if((needs||d.action==='reject')&&!d.note.trim())throw Error('请填写依据，说明为什么要更改。');
- if(Object.keys(d).some(k=>!['id','action','note','value','page','box'].includes(k)))throw Error('记录包含未知字段。')
+  if(!/^M-[a-zA-Z0-9-]{1,60}$/.test(d.id)||!Number.isInteger(d.page)||!src(d.page)||!Array.isArray(d.box)||d.box.length!==4||d.box.some(v=>!Number.isFinite(v)||v<0||v>1)||d.box[0]>=d.box[2]||d.box[1]>=d.box[3])throw reviewError('Invalid selection area.','框选位置无效')
+ }else if(!r||r.manual||d.page!=null||d.box!=null)throw reviewError('Invalid reference ID or coordinates.','引用编号或坐标无效');
+ if((needs&&(!grammar.test(d.value)||typeof d.value!=='string'))||(!needs&&d.value!=null))throw reviewError('Enter a reference such as 03/L-501.','请按 03/L-501 格式填写可读编号。');
+ if(d.action==='confirm'&&!grammar.test(pairOf(r)))throw reviewError('Correct the incomplete reference first.','请先纠正不完整的编号。');
+ if(d.action==='correct'&&d.value===pairOf(r))throw reviewError('The ID is unchanged. Select Confirm instead.','编号未变，请选择确认抄录。');
+ if((needs||d.action==='reject')&&!d.note.trim())throw reviewError('Explain why you made this change.','请填写依据，说明为什么要更改。');
+ if(Object.keys(d).some(k=>!['id','action','note','value','page','box'].includes(k)))throw reviewError('Unknown fields in the review record.','记录包含未知字段。')
 }
 $('commit').onclick=()=>{
  if(!current||!choice)return;
  const d={id:current.id,action:choice,note:$('note').value.trim()};
  if(['correct','add'].includes(choice))d.value=$('entry').value.trim().replace(/\s*\/\s*/,'/').replace(/\/(.+)$/,(_,v)=>'/'+v.toUpperCase());
  if(choice==='add'){d.box=current.box;d.page=current.page}
- try{validate(d);checkBox(d,[...decisions.values()])}catch(e){say(e.message,true);return}
+ try{validate(d);checkBox(d,[...decisions.values()])}catch(e){say(e.labels||['Invalid review.','复核记录无效。'],true);return}
  decisions.set(d.id,d);dirty=true;
  if(choice==='add'){current=addition(d);byId.set(d.id,current)}
- select(current);say('已保存到本页。离开前请导出记录。')
+ select(current);say(['Saved locally. Export before leaving.','已保存到本页。离开前请导出记录。'])
 };
 $('clear').onclick=()=>{
  if(!current)return;
  if(decisions.delete(current.id))dirty=true;
  if(current.manual){byId.delete(current.id);select(data.rows[0]||null)}else select(current);
- say('已撤销这条记录。')
+ say(['Decision removed.','已撤销这条记录。'])
 };
 $('load').onclick=()=>$('import').click();
 $('import').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
-  if(file.size>32000000)throw Error('文件过大。');
+  if(file.size>32000000)throw reviewError('The file is too large.','文件过大。');
   const a=JSON.parse(await file.text());
-  if(Object.keys(a).some(k=>!['schema_version','sha256','extraction','items'].includes(k))||a.schema_version!=='decisions-1'||a.sha256!==data.sha256||a.extraction!==data.extraction||!Array.isArray(a.items)||a.items.length>50000)throw Error('记录与本次提取不匹配。');
+  if(Object.keys(a).some(k=>!['schema_version','sha256','extraction','items'].includes(k))||a.schema_version!=='decisions-1'||a.sha256!==data.sha256||a.extraction!==data.extraction||!Array.isArray(a.items)||a.items.length>50000)throw reviewError('This review belongs to a different extraction.','记录与本次提取不匹配。');
   const seen=new Set(),areas=new Set();
   for(const d of a.items){validate(d);
-   if(d.action==='add'){const key=[d.page,...d.box].join(',');if(areas.has(key))throw Error('重复的补录框。');areas.add(key)}
-   if(seen.has(d.id))throw Error('重复的记录。');seen.add(d.id)}
-  if(dirty&&!confirm('导入会替换未导出的记录，继续吗？'))return;
+   if(d.action==='add'){const key=[d.page,...d.box].join(',');if(areas.has(key))throw reviewError('Duplicate selection area.','重复的补录框。');areas.add(key)}
+   if(seen.has(d.id))throw reviewError('Duplicate review record.','重复的记录。');seen.add(d.id)}
+  if(dirty&&!confirm(tr('Replace unexported decisions with the imported records?','导入会替换未导出的记录，继续吗？')))return;
   decisions.clear();byId.clear();data.rows.forEach(r=>byId.set(r.id,r));
   for(const d of a.items){decisions.set(d.id,d);if(d.action==='add')byId.set(d.id,addition(d))}
-  dirty=false;exact='';$('find').value='';$('filter').value='';list();select(byId.get(a.items[0]?.id)||shown[0]||null);say('已导入 '+decisions.size+' 条记录。')
- }catch(err){say(err.message,true)}
+  dirty=false;exact='';$('find').value='';$('filter').value='';list();select(byId.get(a.items[0]?.id)||shown[0]||null);say(['Records imported · '+decisions.size,'已导入 '+decisions.size+' 条记录。'])
+ }catch(err){say(err.labels||['Cannot read this review file.','无法读取复核文件。'],true)}
  e.target.value=''
 };
 $('save').onclick=()=>{
- if(entries().some(r=>r.manual&&!decisions.has(r.id))){say('有未保存的补录框，请先填写或撤销。',true);return}
- if(!decisions.size){say('请先保存至少一条决定。',true);return}
+ if(entries().some(r=>r.manual&&!decisions.has(r.id))){say(['Save or undo the new boxes first.','有未保存的补录框，请先填写或撤销。'],true);return}
+ if(!decisions.size){say(['Save a decision first.','请先保存至少一条决定。'],true);return}
  const payload={schema_version:'decisions-1',sha256:data.sha256,extraction:data.extraction,items:[...decisions.values()]};
  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
  const a=el('a','');a.download='decisions.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
- dirty=false;say('已请求下载 decisions.json，请保留原始提取文件。')
+ dirty=false;say(['Review exported to decisions.json.','已请求下载 decisions.json，请保留原始提取文件。'])
 };
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
 window.addEventListener('resize',place);
+// Do not call select() on language changes. It resets drafts and recenters the page.
+bindLanguage(()=>{
+ const scroll=$('queue').scrollTop;
+ summary();list();$('queue').scrollTop=scroll;
+ detailsPanel(current);pageLabels();
+ if(draw)setDraw(true);
+ $('msg').textContent=tr(...message);
+ boxes();place();
+});
 list();select(shown[0]||null);
 </script></body></html>

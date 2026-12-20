@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synapse-aec"
-version = "0.10.2a2"
+version = "0.10.2a3"
 requires-python = ">=3.11"
 description = "Offline cross-sheet detail reference checks for drawing registers"
 readme = "README.md"
@@ -34,7 +34,7 @@ synapse-aec = "synapse_aec.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"synapse_aec.pdf" = ["stack-model.json","second-look.npz","compact.npz","locator.npz","eval-only.txt","reader.npz","glyphs.npz","raster31.npz","training-notice.txt","views.html","regions.html","viewer.html"]
+"synapse_aec.pdf" = ["stack-model.json","second-look.npz","compact.npz","locator.npz","eval-only.txt","reader.npz","glyphs.npz","raster31.npz","training-notice.txt","views.html","regions.html","viewer.html","language.js"]
 
 [tool.setuptools.data-files]
 "share/synapse-aec/examples" = ["examples/low31.png"]

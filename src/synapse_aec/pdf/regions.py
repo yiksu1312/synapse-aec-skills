@@ -9,6 +9,7 @@ from pathlib import Path
 from ..adapters.csv_input import InputError
 from .locator import locate,dependencies
 from .symbols import pixels
+from .ui import template as ui_template
 
 
 def scan(path,page_number,region=None,*,corners=False,transcribe=False,strict=False,adapter=None,second_ocr=False,adaptive=False):
@@ -118,5 +119,5 @@ def html(report,ink):
     stream=BytesIO()
     Image.fromarray(255-ink).save(stream,'PNG')
     page=b64encode(stream.getvalue()).decode('ascii')
-    template=files(__package__).joinpath('regions.html').read_text(encoding='utf-8')
+    template=ui_template("regions.html")
     return template.replace('__PAGE__',page).replace('__DATA__',json.dumps(report,allow_nan=False).replace('<','\\u003c'))

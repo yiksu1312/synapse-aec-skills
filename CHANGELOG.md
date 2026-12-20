@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.2a3 · Bilingual viewers
+
+- All three offline viewers open in English. Switch to Chinese or back without reloading the page.
+- Keep drafts, filters, review decisions and view selections while switching. Both languages export the same JSON format.
+- Added installed-wheel checks for all three pages and offline browser tests at desktop and mobile widths. Updated both walkthroughs.
+- Existing HTML files keep the interface embedded when they were created. Regenerate a review in a new output directory to get the language control.
+
 ## 0.10.2a2 · Public Alpha
 
 - Prepared a distributable repository from 0.10.1 with six guides, seven unchanged parameter files, schemas and fictional inputs.

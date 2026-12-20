@@ -1,4 +1,5 @@
 """Run the documented, fixed smoke scenarios using the installed CLI."""
+import os
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -33,6 +34,14 @@ def smoke():
         for cmd in actions:
             subprocess.run([str(Path(sys.executable).parent / ("synapse-aec.exe" if sys.platform=="win32" else "synapse-aec")), *cmd.split()], cwd=work, check=True)
         subprocess.run([sys.executable, str(Path(__file__).resolve().with_name("demo.py")), str(work / "roundtrip")], cwd=work, check=True)
+        for name in ("roundtrip/initial/review.html", "build/focus/locations.html", "build/frames/views.html"):
+            html = (work / name).read_text(encoding="utf-8")
+            if ('<html lang="en">' not in html or html.count('id="language"') != 1
+                    or "__LANGUAGE_JS__" in html or "function bindLanguage(" not in html):
+                raise RuntimeError(f"Missing bilingual UI in {name}")
+        if os.environ.get("SYNAPSE_TEST_BROWSER") == "1":
+            subprocess.run(["node", str(Path(__file__).resolve().with_name("check_language.cjs"))],
+                           cwd=work, check=True)
         print(f"Installed smoke passed, {len(skill_docs)} skills, {len(actions)} CLI checks and simulated review")
 
 if __name__ == "__main__":
