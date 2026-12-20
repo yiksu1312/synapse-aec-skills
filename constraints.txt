@@ -1,0 +1,10 @@
+# Tested release configuration for CPython 3.12.
+pydantic==2.14.4
+pypdf==6.21.4
+pdfminer.six==20260107
+pypdfium2==5.15.2
+numpy==2.5.5
+Pillow==13.0.0
+opencv-python-headless==4.13.0.92
+reportlab==4.5.1
+pytest==9.2.0

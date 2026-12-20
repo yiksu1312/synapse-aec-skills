@@ -1,0 +1,45 @@
+{
+  "scope": "M3.1 historical aggregate results, model-assisted labels, no independent human review",
+  "views": [
+    {
+      "tp": 13,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10
+    },
+    {
+      "tp": 14,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "tp": 0,
+      "fp": 0,
+      "fn": 6
+    }
+  ],
+  "first_plus": [
+    18,
+    0,
+    7
+  ],
+  "second_plus": [
+    24,
+    0,
+    1
+  ],
+  "rotated_plus": [
+    0,
+    0,
+    5
+  ]
+}

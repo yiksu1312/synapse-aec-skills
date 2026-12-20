@@ -1,0 +1,7 @@
+The local glyph model uses synthesized characters composited over rescaled, cropped drawing fragments.
+Background source: Blacktown City Council http://www.blacktown.nsw.gov.au
+Water Sensitive Urban Design (WSUD) Standard Drawings, pages 3–12 and 15–19.
+https://www.blacktown.nsw.gov.au/files/assets/public/v/1/environment/waterways/wsud-cc.pdf
+Creative Commons Attribution 3.0 Australia https://creativecommons.org/licenses/by/3.0/au/
+The Council has not endorsed the model. No source sheets are included.
+The remaining evaluation PDFs were excluded from training.

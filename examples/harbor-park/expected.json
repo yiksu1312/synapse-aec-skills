@@ -1,0 +1,62 @@
+{
+  "complete": {
+    "R01": [
+      "PASS",
+      "REF_FOUND"
+    ],
+    "R02": [
+      "FAIL",
+      "DETAIL_MISSING"
+    ],
+    "R03": [
+      "FAIL",
+      "SHEET_MISSING"
+    ],
+    "R04": [
+      "UNKNOWN",
+      "INDEX_INCOMPLETE"
+    ],
+    "R05": [
+      "PASS",
+      "REF_FOUND"
+    ],
+    "R06": [
+      "PASS",
+      "REF_FOUND"
+    ],
+    "R07": [
+      "UNKNOWN",
+      "CALLOUT_UNRESOLVED"
+    ]
+  },
+  "partial": {
+    "R01": [
+      "PASS",
+      "REF_FOUND"
+    ],
+    "R02": [
+      "FAIL",
+      "DETAIL_MISSING"
+    ],
+    "R03": [
+      "UNKNOWN",
+      "REGISTER_INCOMPLETE"
+    ],
+    "R04": [
+      "UNKNOWN",
+      "INDEX_INCOMPLETE"
+    ],
+    "R05": [
+      "PASS",
+      "REF_FOUND"
+    ],
+    "R06": [
+      "PASS",
+      "REF_FOUND"
+    ],
+    "R07": [
+      "UNKNOWN",
+      "CALLOUT_UNRESOLVED"
+    ]
+  }
+}

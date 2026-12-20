@@ -1,0 +1,30 @@
+{
+  "name": "split-ring-v1",
+  "features": [
+    "ring",
+    "weak_arc",
+    "opposite",
+    "rim_contrast",
+    "divider",
+    "divider_ends",
+    "divider_contrast",
+    "ring_divider",
+    "inside_density",
+    "outside_density"
+  ],
+  "weights": [
+    12.121405206313879,
+    -13.679460745854211,
+    -9.112535307769008,
+    18.494140991121768,
+    -9.421323339308314,
+    4.775427199159598,
+    -5.831280874910868,
+    31.43742426344592,
+    7.7886834548409665,
+    -20.534154778640403
+  ],
+  "intercept": -7.6316276505185785,
+  "threshold": 0.8263236442623382,
+  "training_manifest_sha256": "a72b1af4bd1f4fd4f4afd834a77e5701d08b68c24fb2931283d62a2115bb473d"
+}

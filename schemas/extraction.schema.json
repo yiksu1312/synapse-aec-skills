@@ -1,0 +1,697 @@
+{
+  "$defs": {
+    "Callout": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "source_sheet": {
+          "title": "Source Sheet",
+          "type": "string"
+        },
+        "target_sheet": {
+          "title": "Target Sheet",
+          "type": "string"
+        },
+        "target_detail": {
+          "title": "Target Detail",
+          "type": "string"
+        },
+        "raw_callout": {
+          "title": "Raw Callout",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "reference_id",
+        "source_sheet",
+        "target_sheet",
+        "target_detail",
+        "raw_callout",
+        "location"
+      ],
+      "title": "Callout",
+      "type": "object"
+    },
+    "Detail": {
+      "additionalProperties": false,
+      "properties": {
+        "detail_id": {
+          "title": "Detail Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Span"
+        }
+      },
+      "required": [
+        "detail_id",
+        "title",
+        "location"
+      ],
+      "title": "Detail",
+      "type": "object"
+    },
+    "Elevation": {
+      "additionalProperties": false,
+      "properties": {
+        "head_shape": {
+          "default": "circle",
+          "enum": [
+            "circle",
+            "rectangle"
+          ],
+          "title": "Head Shape",
+          "type": "string"
+        },
+        "contrast_normalized": {
+          "default": false,
+          "title": "Contrast Normalized",
+          "type": "boolean"
+        },
+        "compact_method": {
+          "anyOf": [
+            {
+              "enum": [
+                "geometry",
+                "vision"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compact Method"
+        },
+        "visual_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Score"
+        },
+        "direction": {
+          "enum": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "head_box": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Head Box",
+          "type": "array"
+        },
+        "detail_box": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Detail Box",
+          "type": "array"
+        },
+        "sheet_box": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Sheet Box",
+          "type": "array"
+        },
+        "rim": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rim",
+          "type": "number"
+        },
+        "flanks": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Flanks",
+          "type": "number"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fill"
+        },
+        "outside": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Outside",
+          "type": "number"
+        }
+      },
+      "required": [
+        "direction",
+        "head_box",
+        "detail_box",
+        "sheet_box",
+        "rim",
+        "flanks",
+        "fill",
+        "outside"
+      ],
+      "title": "Elevation",
+      "type": "object"
+    },
+    "Mark": {
+      "additionalProperties": false,
+      "properties": {
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "ordinal": {
+          "title": "Ordinal",
+          "type": "integer"
+        },
+        "subtype": {
+          "title": "Subtype",
+          "type": "string"
+        },
+        "contents": {
+          "title": "Contents",
+          "type": "string"
+        },
+        "review_candidate": {
+          "title": "Review Candidate",
+          "type": "boolean"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bbox"
+        },
+        "view_bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "View Bbox"
+        },
+        "target_bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Bbox"
+        },
+        "leader_tip": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Leader Tip"
+        },
+        "callout_line": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Callout Line",
+          "type": "array"
+        },
+        "quad_points": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Quad Points",
+          "type": "array"
+        },
+        "ink_paths": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Ink Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "page_number",
+        "ordinal",
+        "subtype",
+        "contents",
+        "review_candidate",
+        "bbox",
+        "view_bbox",
+        "target_bbox",
+        "leader_tip",
+        "callout_line",
+        "quad_points",
+        "ink_paths"
+      ],
+      "title": "Mark",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/Symbol"
+          },
+          "title": "Symbols",
+          "type": "array"
+        },
+        "sheet_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet Method"
+        },
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "cropbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Cropbox",
+          "type": "array"
+        },
+        "mediabox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Mediabox",
+          "type": "array"
+        },
+        "rotation": {
+          "title": "Rotation",
+          "type": "integer"
+        },
+        "user_unit": {
+          "title": "User Unit",
+          "type": "number"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/Span"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "sheet_candidates": {
+          "items": {
+            "$ref": "#/$defs/Span"
+          },
+          "title": "Sheet Candidates",
+          "type": "array"
+        },
+        "sheet_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sheet Id"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "string"
+        },
+        "details": {
+          "items": {
+            "$ref": "#/$defs/Detail"
+          },
+          "title": "Details",
+          "type": "array"
+        },
+        "annotations": {
+          "items": {
+            "$ref": "#/$defs/Mark"
+          },
+          "title": "Annotations",
+          "type": "array"
+        },
+        "unresolved": {
+          "items": {
+            "$ref": "#/$defs/Span"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "page_number",
+        "cropbox",
+        "mediabox",
+        "rotation",
+        "user_unit",
+        "lines",
+        "sheet_candidates",
+        "sheet_id",
+        "title",
+        "revision",
+        "details",
+        "annotations",
+        "unresolved",
+        "warnings"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "properties": {
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        },
+        "view_bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "View Bbox",
+          "type": "array"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page_number",
+        "bbox",
+        "view_bbox",
+        "text"
+      ],
+      "title": "Span",
+      "type": "object"
+    },
+    "Symbol": {
+      "additionalProperties": false,
+      "properties": {
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        },
+        "view_bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "View Bbox",
+          "type": "array"
+        },
+        "elevation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Elevation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "string"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "patch_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patch Score"
+        },
+        "patch_exclusion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patch Exclusion"
+        },
+        "reviewed": {
+          "default": false,
+          "title": "Reviewed",
+          "type": "boolean"
+        },
+        "geometry_ok": {
+          "title": "Geometry Ok",
+          "type": "boolean"
+        },
+        "accepted": {
+          "title": "Accepted",
+          "type": "boolean"
+        },
+        "reference_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Id"
+        },
+        "review_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Reason"
+        }
+      },
+      "required": [
+        "page_number",
+        "bbox",
+        "view_bbox",
+        "upper",
+        "lower",
+        "score",
+        "geometry_ok",
+        "accepted"
+      ],
+      "title": "Symbol",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "symbol_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Symbol Model"
+    },
+    "symbol_threshold": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Symbol Threshold"
+    },
+    "schema_version": {
+      "default": "pdf-0.6.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "review_actions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Review Actions",
+      "type": "object"
+    },
+    "review_digest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Review Digest"
+    },
+    "second_look": {
+      "default": false,
+      "title": "Second Look",
+      "type": "boolean"
+    },
+    "elevations": {
+      "default": false,
+      "title": "Elevations",
+      "type": "boolean"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "file": {
+      "title": "File",
+      "type": "string"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    },
+    "units": {
+      "default": "PDF default user space before rotation, 1 unit = UserUnit / 72 inch",
+      "title": "Units",
+      "type": "string"
+    },
+    "view_units": {
+      "default": "Normalized rotated CropBox, top-left origin, x right and y down",
+      "title": "View Units",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/Page"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/Callout"
+      },
+      "title": "References",
+      "type": "array"
+    }
+  },
+  "required": [
+    "file",
+    "sha256",
+    "pages",
+    "references"
+  ],
+  "title": "Extraction",
+  "type": "object"
+}

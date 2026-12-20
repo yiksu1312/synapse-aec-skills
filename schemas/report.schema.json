@@ -1,0 +1,370 @@
+{
+  "$defs": {
+    "Duplicate": {
+      "additionalProperties": false,
+      "properties": {
+        "sheet_id": {
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "detail_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail Id"
+        },
+        "lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sheet_id",
+        "lines"
+      ],
+      "title": "Duplicate",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "file",
+        "field"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "FileInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "rows"
+      ],
+      "title": "FileInfo",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "source_sheet": {
+          "title": "Source Sheet",
+          "type": "string"
+        },
+        "target_sheet": {
+          "title": "Target Sheet",
+          "type": "string"
+        },
+        "target_detail": {
+          "title": "Target Detail",
+          "type": "string"
+        },
+        "raw_callout": {
+          "title": "Raw Callout",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "raw": {
+          "$ref": "#/$defs/RawReference"
+        },
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "REF_FOUND",
+            "DETAIL_MISSING",
+            "SHEET_MISSING",
+            "INDEX_INCOMPLETE",
+            "REGISTER_INCOMPLETE",
+            "SOURCE_UNRESOLVED",
+            "AMBIGUOUS_SHEET",
+            "AMBIGUOUS_DETAIL",
+            "CALLOUT_CONFLICT",
+            "CALLOUT_UNRESOLVED"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "observed_detail_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observed Detail Ids",
+          "type": "array"
+        },
+        "target_detail_index_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Detail Index Complete"
+        },
+        "source_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Revision"
+        },
+        "target_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Revision"
+        },
+        "source_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Title"
+        },
+        "target_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Title"
+        },
+        "recommendation": {
+          "title": "Recommendation",
+          "type": "string"
+        },
+        "requires_human_review": {
+          "title": "Requires Human Review",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reference_id",
+        "source_sheet",
+        "target_sheet",
+        "target_detail",
+        "raw_callout",
+        "line",
+        "raw",
+        "status",
+        "code",
+        "evidence",
+        "observed_detail_ids",
+        "target_detail_index_complete",
+        "source_revision",
+        "target_revision",
+        "recommendation",
+        "requires_human_review"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "RawReference": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "source_sheet": {
+          "title": "Source Sheet",
+          "type": "string"
+        },
+        "target_sheet": {
+          "title": "Target Sheet",
+          "type": "string"
+        },
+        "target_detail": {
+          "title": "Target Detail",
+          "type": "string"
+        },
+        "raw_callout": {
+          "title": "Raw Callout",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_id",
+        "source_sheet",
+        "target_sheet",
+        "target_detail",
+        "raw_callout"
+      ],
+      "title": "RawReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "inputs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FileInfo"
+      },
+      "title": "Inputs",
+      "type": "object"
+    },
+    "complete_register": {
+      "title": "Complete Register",
+      "type": "boolean"
+    },
+    "duplicates": {
+      "items": {
+        "$ref": "#/$defs/Duplicate"
+      },
+      "title": "Duplicates",
+      "type": "array"
+    },
+    "scope": {
+      "default": "Reference existence in the supplied tables for one issue only.",
+      "title": "Scope",
+      "type": "string"
+    },
+    "summary": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "UNKNOWN"
+        ]
+      },
+      "title": "Summary",
+      "type": "object"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inputs",
+    "complete_register",
+    "duplicates",
+    "summary",
+    "results",
+    "warnings"
+  ],
+  "title": "Report",
+  "type": "object"
+}

@@ -1,0 +1,6 @@
+sheet_id,title,revision,detail_index_complete
+L-101,Layout Plan,B,false
+L-201,Planting Plan,B,false
+L-501,Site Details,B,true
+L-502,Planting Details,B,false
+A-501,Architectural Details,B,true

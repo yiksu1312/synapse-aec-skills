@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYNAPSE · 图像索引复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f35;background:#edf1ef;font:15px/1.6 system-ui,sans-serif}
+header{padding:19px 4vw;background:#10363a;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}small{font:12px monospace;color:#94ddc4;letter-spacing:1.4px}h1{margin:3px 0;font-size:23px}
+main{max-width:1480px;margin:auto;padding:22px 3vw}section{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+article,aside{background:#fff;padding:17px;border-radius:12px;min-width:0}aside{max-height:78vh;overflow:auto}
+button{font:inherit;color:#155d53;border:1px solid #bed4cd;border-radius:7px;background:#fff;padding:7px 11px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#daefe7;color:#0e463b}
+#list button{display:block;width:100%;text-align:left;margin-bottom:7px;font-size:14px}#list{max-height:25vh;overflow:auto}
+#plot{position:relative}img{width:100%;display:block}#plot button{border:2px solid #e96a32;position:absolute;background:#fc923122;border-radius:2px;min-width:10px;min-height:10px;padding:0}#plot button[aria-pressed=true]{border:3px solid #008064;background:#26a68126}#plot button:after{content:attr(title);background:#a13b19;color:white;font:11px monospace;top:-15px;left:-3px;position:absolute;padding:1px 4px}#plot button[aria-pressed=true]:after{background:#006654}#region{position:absolute;border:1px dashed #537b78;pointer-events:none}h2{font-size:16px;margin:0 0 10px}
+canvas{width:100%;display:block;border:1px solid #d6e1de;margin:10px auto}p{margin:8px 0 15px;color:#526665}.controls{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}.controls button{font-size:14px}#info{font:13px monospace;margin-bottom:12px}footer{font:12px monospace;overflow-wrap:anywhere;margin-top:18px;color:#536d6a}
+@media(max-width:850px){section{grid-template-columns:1fr}aside{max-height:none}canvas{max-width:310px}header{padding:14px}article{padding:11px}h1{font-size:20px}}
+#edit{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}#edit[hidden]{display:none}label{font-size:13px;color:#365955}label:first-child{grid-column:1/-1}input{font:16px monospace;color:#123433;background:#f5faf7;padding:7px;border:1px solid #b7cec5;border-radius:5px;width:100%}#info{line-height:1.65}
+header button{background:#e6f6ea}#nav{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;align-items:center;margin-bottom:13px}
+#nav span{color:#385855}#notice{color:#943512;font-size:14px}#nav button{padding:5px 10px}
+button[hidden],#list button[hidden]{display:none!important}
+#plot button[data-mark="reject"]{opacity:.32}#plot button[data-mark="confirm"]{border-color:#087a59}
+#list button[aria-pressed="true"]{border-color:#087a59}
+#list button[data-mark="reject"]{color:#777}
+#list button[data-mark="confirm"]{color:#006343}
+#plot button:focus-visible{outline:4px solid #163e5e}#plot button[aria-pressed=true]{z-index:1}
+#save{font-weight:650}.controls button:first-child{color:white;background:#006654}
+@media(max-width:850px){#nav{gap:4px}#nav span{width:100%}}
+</style>
+<header><div><small>SYNAPSE　/　M3.1　·　LOCAL VISION</small><h1>立面索引候选框</h1></div><div><button id="resume">载入记录</button> <input type="file" accept=".json" id="file" hidden><button id="save">导出复核记录</button></div></header>
+<main><h2 id="total"></h2><p>识别结果仅供人工复核。点击候选框，核对它是否为图纸上的立面索引。图例、相似符号和缺失区域仍需人工检查。浅黄色字段需特别留意。完整读数也可能有误。确认前请修正误读，无箭头的方向留空。导出后仅在本地保存。</p>
+<div id="nav"><button hidden id="priority">优先复核</button><button id="all" aria-pressed="true">全部</button><button id="ready">有完整读数</button><button id="pending">待复核</button><button id="next">下一处 →</button><span id="status"></span></div><div id="notice" role="status"></div>
+<section><article><div id="plot"><img id="image" alt="PDF 页面影像" src="data:image/png;base64,__PAGE__"><div id="region"></div></div></article>
+<aside><h2>局部放大</h2><canvas width="460" height="340" id="crop"></canvas><div id="info"></div>
+<div id="edit" hidden></div><div class="controls"><button data-v="confirm">确认索引</button><button data-v="reject">排除</button><button data-v="pending">待核</button></div>
+<div id="list"></div></aside></section><footer id="foot"></footer></main>
+<script>
+const d=__DATA__, $=id=>document.getElementById(id),img=$('image'), marks={}, states={confirm:'已确认',reject:'已排除',pending:'待核'};
+let active=0;
+const edits={};
+if(d.adaptive)document.querySelector('h1').textContent='立面索引复核 · 变长编号';
+
+const names={sheet:"图号",up:"↑ 上",right:"→ 右",down:"↓ 下",left:"← 左"};
+for(const key of Object.keys(names)){
+ const label=document.createElement('label'),input=document.createElement('input');
+ label.textContent=names[key];input.id='field-'+key;input.maxLength=key==='sheet'?20:6;
+ input.oninput=()=>{const v=d.heads[active];edits[v.id][key]=input.value.trim().toUpperCase();marks[v.id]='pending';show(active,true)};
+ label.append(input);$('edit').append(label);
+}
+let mode=d.focus?'priority':'all';
+if(d.focus){$('priority').hidden=false;document.querySelector('h1').textContent='立面索引复核 · 优先队列';$('notice').textContent='优先显示 '+d.priority_count+' 处。请切回全部检查其余候选，并检查原图有无漏检。'}
+const sheetPattern=/^[A-Za-z]{1,5}(?:\d{1,3}\.\d{1,3}\.(?:\d{1,3}|[A-Za-z])|\d{1,2}[-.]\d{1,4}|[-.‐‑‒–—−]?\d{1,5}(?:[.-]\d{1,3})?)[A-Za-z]?$/;
+const axes=['up','down','left','right'];
+const valid=e=>e&&sheetPattern.test(e.sheet)&&axes.some(k=>e[k])&&axes.every(k=>/^(?:[A-Za-z]?\d{1,4}[A-Za-z]?|[A-Za-z]{1,2})?$/.test(e[k]));
+const complete=v=>valid(v.suggestion);
+const visible=v=>mode==='priority'?v.priority:(mode==='all'||(mode==='ready'?complete(v):!marks[v.id]||marks[v.id]==='pending'));
+function repaint(){
+ const subset=d.heads.filter(visible);
+ for(const k of ['priority','all','ready','pending'])$(k).setAttribute('aria-pressed',k===mode);
+ $('status').textContent='显示 '+subset.length+' / '+d.heads.length+' 处　·　仅改变显示范围';
+ $('ready').hidden=!d.reader_sha256;
+ $('next').disabled=!subset.length;
+ d.heads.forEach((v,j)=>{for(const k of ['b','r']){const el=$(k+j);el.hidden=!visible(v);el.dataset.mark=marks[v.id]||'pending'}});
+}
+function choose(k){
+ mode=k;
+ const i=d.heads.findIndex(visible);show(i);
+}
+for(const key of ['priority','all','ready','pending'])$(key).onclick=()=>choose(key);
+$('next').onclick=()=>{
+ for(let j=1;j<=d.heads.length;j++){const i=(active+j)%d.heads.length;if(visible(d.heads[i])){show(i);$('r'+i).scrollIntoView({block:'nearest'});break}}
+};
+$('resume').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ try{
+   if(file.size>8000000)throw Error();
+   const value=JSON.parse(await file.text()),{marks:m,edits:e={},...original}=value;
+   if(JSON.stringify(original)!==JSON.stringify(d)||!m||!e||typeof m!=='object'||typeof e!=='object')throw Error();
+   const ids=new Set(d.heads.map(v=>v.id));
+   if([...Object.keys(m),...Object.keys(e)].some(id=>!ids.has(id))||Object.values(m).some(mark=>!Object.hasOwn(states,mark)))throw Error();
+   for(const row of Object.values(e))if(!row||Object.keys(row).length!==5||Object.keys(names).some(k=>typeof row[k]!=='string'))throw Error();
+   if(d.reader_sha256&&d.heads.some(q=>m[q.id]==='confirm'&&!valid(e[q.id]||q.suggestion)))throw Error();
+   if(Object.keys(marks).length&&!confirm('将以导入的记录替换本页未导出的判断。继续吗？'))return;
+   for(const key in marks)delete marks[key];
+   for(const key in edits)delete edits[key];
+   Object.assign(marks,m);Object.assign(edits,e);choose('all');$('notice').textContent='已载入匹配当前页面的记录。';
+ }catch{$('notice').textContent='无法载入，请核对文件、页码、区域和模型版本。'}
+ finally{$('file').value=''}
+};
+function box(el,[a,b,c,e]){Object.assign(el.style,{left:a*100+'%',top:b*100+'%',width:(c-a)*100+'%',height:(e-b)*100+'%'})}
+function show(i,typing=false){
+ repaint();active=i;const v=d.heads[i],n=d.heads.filter(h=>marks[h.id]&&marks[h.id]!=='pending').length;
+ $('total').textContent='PDF 第 '+d.page+' 页　·　候选 '+d.heads.length+' 处　·　已复核 '+n+' 处'+(d.truncated?'　·　达到候选上限':'');
+ document.querySelectorAll('[data-v]').forEach(b=>b.disabled=!v);
+ if(!v){$('edit').hidden=true;$('crop').getContext('2d').clearRect(0,0,460,340);$('info').textContent='当前筛选下没有候选，请检查原图或选择全部。';return}
+ const [a,b,c,e]=v.view_bbox,w=img.naturalWidth,h=img.naturalHeight,s=Math.max((c-a)*w,(e-b)*h)*3;
+ const ctx=$('crop').getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,460,340);ctx.drawImage(img,(a+c)*w/2-s/2,(b+e)*h/2-s*17/46,s,s*34/46,0,0,460,340);
+ $('info').textContent=v.id+' · '+(v.shape==='circle'?'圆形':'矩形')+(v.method==='frame'?' · 轮廓补检':v.method==='geometry'?' · 轮廓复核':(v.method==='corners'?' · 补充角框分 ':' · 模型分 ')+v.visual_score.toFixed(4));
+ if(v.suggestion){
+   $('edit').hidden=false;
+   if(d.adaptive&&v.origin!=='local_neighbor')$('info').textContent+=' · '+d.local_dpi+' dpi';
+   if(d.second_ocr)$('info').textContent+=' · Tesseract '+(v.alternative_sheet||'无读数');
+   if(!edits[v.id])edits[v.id]={...v.suggestion};
+   if(!typing)for(const k in names){
+     const el=$('field-'+k);el.value=edits[v.id][k];
+     el.style.background=(v.field_scores&&v.origin!=='local_neighbor'&&((el.value&&v.field_scores[k]<.66)||(!el.value&&k==='sheet')))?'#fff0ce':'';
+   }
+   $('info').textContent+=' · '+(v.origin==='local_neighbor'?'本地近邻':('OCR 最低分 '+v.min_score.toFixed(2)))+(d.focus||v.filter_pass?'':' · 建议排除');
+ }
+ if(d.focus)$('info').textContent+=v.priority?' · 优先复核':' · '+v.reasons.map(r=>({weak_sheet:'图号低分',incomplete:'读数不全',pointer_unverified:'箭头未验证'})[r]).join('、');
+ if(d.strict)$('total').textContent+='　·　严格模式另排除 '+d.suppressed.length+' 处';
+ d.heads.forEach((q,j)=>{for(const k of ['b','r'])$(k+j).setAttribute('aria-pressed',i===j);$('r'+j).textContent=q.id+'　'+(q.suggestion?(q.suggestion.sheet||'缺图号'):(q.shape==='circle'?'圆形':'矩形'))+'　'+states[marks[q.id]||'pending']});
+}
+const [w,h]=d.display_points;box($('region'),d.region_points.map((n,i)=>n/(i%2?h:w)));
+$('foot').textContent='PDF SHA-256  '+d.sha256;
+d.heads.forEach((q,j)=>{for(const k of ['b','r']){const b=document.createElement('button');b.title=q.id;b.id=k+j;b.onclick=()=>show(j);if(k==='b')box(b,q.view_bbox);$(k==='b'?'plot':'list').append(b)}});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+ const id=d.heads[active].id;const e=edits[id];
+ if(e&&b.dataset.v==='confirm'&&!valid(e)){
+   $('info').textContent='请检查图号和方向编号格式，例如 L-502 和 E1。至少填写一个方向，无法判断时选择待核。';return;
+ }
+ marks[id]=b.dataset.v;show(active);if(!visible(d.heads[active])){if(d.heads.some(visible))$('next').click();else show(-1)}
+});
+$('save').onclick=()=>{const a=document.createElement('a');a.download='location-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({...d,marks,...(d.reader_sha256?{edits}:{})},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+if(img.complete)choose(mode);else img.onload=()=>choose(mode);
+</script></html>

@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "Detail": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "sheet_id": {
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "detail_id": {
+          "title": "Detail Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "raw": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Raw",
+          "type": "object"
+        }
+      },
+      "required": [
+        "line",
+        "sheet_id",
+        "detail_id",
+        "title",
+        "raw"
+      ],
+      "title": "Detail",
+      "type": "object"
+    },
+    "Duplicate": {
+      "additionalProperties": false,
+      "properties": {
+        "sheet_id": {
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "detail_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail Id"
+        },
+        "lines": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sheet_id",
+        "lines"
+      ],
+      "title": "Duplicate",
+      "type": "object"
+    },
+    "FileInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "rows"
+      ],
+      "title": "FileInfo",
+      "type": "object"
+    },
+    "Sheet": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "sheet_id": {
+          "title": "Sheet Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "string"
+        },
+        "detail_index_complete": {
+          "title": "Detail Index Complete",
+          "type": "boolean"
+        },
+        "raw": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Raw",
+          "type": "object"
+        }
+      },
+      "required": [
+        "line",
+        "sheet_id",
+        "title",
+        "revision",
+        "detail_index_complete",
+        "raw"
+      ],
+      "title": "Sheet",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "inputs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FileInfo"
+      },
+      "title": "Inputs",
+      "type": "object"
+    },
+    "complete_register": {
+      "title": "Complete Register",
+      "type": "boolean"
+    },
+    "duplicates": {
+      "items": {
+        "$ref": "#/$defs/Duplicate"
+      },
+      "title": "Duplicates",
+      "type": "array"
+    },
+    "sheets": {
+      "items": {
+        "$ref": "#/$defs/Sheet"
+      },
+      "title": "Sheets",
+      "type": "array"
+    },
+    "details": {
+      "items": {
+        "$ref": "#/$defs/Detail"
+      },
+      "title": "Details",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inputs",
+    "complete_register",
+    "duplicates",
+    "sheets",
+    "details"
+  ],
+  "title": "Register",
+  "type": "object"
+}

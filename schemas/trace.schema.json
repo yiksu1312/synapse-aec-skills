@@ -1,0 +1,309 @@
+{
+  "$defs": {
+    "Correction": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_id": {
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "original": {
+          "title": "Original",
+          "type": "string"
+        },
+        "corrected": {
+          "title": "Corrected",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_id",
+        "original",
+        "corrected",
+        "reason"
+      ],
+      "title": "Correction",
+      "type": "object"
+    },
+    "Occurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        },
+        "view_bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "View Bbox",
+          "type": "array"
+        },
+        "source_sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Sheet"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "inline",
+            "symbol",
+            "elevation",
+            "manual",
+            "review"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "up",
+                "right",
+                "down",
+                "left"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "head_shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "circle",
+                "rectangle"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Head Shape"
+        },
+        "contrast_normalized": {
+          "default": false,
+          "title": "Contrast Normalized",
+          "type": "boolean"
+        },
+        "compact_method": {
+          "anyOf": [
+            {
+              "enum": [
+                "geometry",
+                "vision"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compact Method"
+        },
+        "visual_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Score"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "provisional_source": {
+          "title": "Provisional Source",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "page_number",
+        "bbox",
+        "view_bbox",
+        "source_sheet",
+        "evidence_id",
+        "kind",
+        "provisional_source"
+      ],
+      "title": "Occurrence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "trace-0.6.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "file": {
+      "title": "File",
+      "type": "string"
+    },
+    "sha256": {
+      "title": "Sha256",
+      "type": "string"
+    },
+    "target_sheet": {
+      "title": "Target Sheet",
+      "type": "string"
+    },
+    "target_detail": {
+      "title": "Target Detail",
+      "type": "string"
+    },
+    "target_pages": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Target Pages",
+      "type": "array"
+    },
+    "pages_total": {
+      "title": "Pages Total",
+      "type": "integer"
+    },
+    "pages_unidentified": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Pages Unidentified",
+      "type": "array"
+    },
+    "pages_without_text": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Pages Without Text",
+      "type": "array"
+    },
+    "symbol_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Symbol Model"
+    },
+    "matches": {
+      "items": {
+        "$ref": "#/$defs/Occurrence"
+      },
+      "title": "Matches",
+      "type": "array"
+    },
+    "same_sheet": {
+      "items": {
+        "$ref": "#/$defs/Occurrence"
+      },
+      "title": "Same Sheet",
+      "type": "array"
+    },
+    "pending": {
+      "items": {
+        "$ref": "#/$defs/Occurrence"
+      },
+      "title": "Pending",
+      "type": "array"
+    },
+    "corrections": {
+      "items": {
+        "$ref": "#/$defs/Correction"
+      },
+      "title": "Corrections",
+      "type": "array"
+    },
+    "page_warnings": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Page Warnings",
+      "type": "object"
+    },
+    "scope": {
+      "default": "Source occurrences only. Verify tags, revisions and destination manually.",
+      "title": "Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "file",
+    "sha256",
+    "target_sheet",
+    "target_detail",
+    "target_pages",
+    "pages_total",
+    "pages_unidentified",
+    "pages_without_text",
+    "symbol_model",
+    "matches",
+    "same_sheet",
+    "pending",
+    "corrections",
+    "page_warnings"
+  ],
+  "title": "Trace",
+  "type": "object"
+}

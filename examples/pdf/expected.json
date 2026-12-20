@@ -1,0 +1,83 @@
+{
+  "harbor": {
+    "sheets": [
+      "L-101",
+      "L-201",
+      "L-501",
+      "L-502",
+      "A-501"
+    ],
+    "callouts": [
+      [
+        "3/L-501",
+        "REF_FOUND"
+      ],
+      [
+        "7/L-501",
+        "DETAIL_MISSING"
+      ],
+      [
+        "3/A-501",
+        "REF_FOUND"
+      ],
+      [
+        "?/L-501",
+        "CALLOUT_UNRESOLVED"
+      ],
+      [
+        "2/L-601",
+        "SHEET_MISSING"
+      ],
+      [
+        "7/L-502",
+        "INDEX_INCOMPLETE"
+      ],
+      [
+        "5/l-501",
+        "REF_FOUND"
+      ]
+    ],
+    "annotations": [
+      "Text",
+      "FreeText",
+      "Highlight",
+      "Ink",
+      "Popup",
+      "Link"
+    ]
+  },
+  "rotated": {
+    "crop": [
+      40,
+      30,
+      580,
+      390
+    ],
+    "note_rect": [
+      100,
+      100,
+      120,
+      120
+    ],
+    "callout_anchor": [
+      120,
+      210
+    ]
+  },
+  "fragments": {
+    "matches": [
+      "03 / L-501",
+      "03/L-501"
+    ]
+  },
+  "mixed": {
+    "missing_text_pages": [
+      2
+    ]
+  },
+  "ambiguous": {
+    "ambiguous_pages": [
+      1
+    ]
+  }
+}

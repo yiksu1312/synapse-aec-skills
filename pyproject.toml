@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapse-aec"
+version = "0.10.2a2"
+requires-python = ">=3.11"
+description = "Offline cross-sheet detail reference checks for drawing registers"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+classifiers = ["Development Status :: 3 - Alpha"]
+
+dependencies = ["pydantic>=2.7,<3"]
+
+[project.urls]
+Repository = "https://github.com/yiksu1312/synapse-aec-skills"
+Issues = "https://github.com/yiksu1312/synapse-aec-skills/issues"
+
+[project.optional-dependencies]
+pdf = ["pypdf>=6.4,<7", "pdfminer.six>=20251230"]
+symbols = ["pypdf>=6.4,<7", "pdfminer.six>=20251230", "pypdfium2>=5,<6", "numpy>=2,<3"]
+viewer = ["pypdf>=6.4,<7", "pdfminer.six>=20251230", "pypdfium2>=5,<6", "numpy>=2,<3", "Pillow>=10"]
+ocr = ["pypdf>=6.4,<7", "pdfminer.six>=20251230", "pypdfium2>=5,<6", "Pillow>=10"]
+locate = ["opencv-python-headless>=4.13,<4.14","numpy>=2,<3","pypdfium2>=5,<6","Pillow>=10"]
+train = ["scikit-learn>=1.6,<2", "reportlab>=4.4,<5"]
+dev = ["pytest>=8", "reportlab>=4.4,<5"]
+
+[project.scripts]
+synapse-aec = "synapse_aec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"synapse_aec.pdf" = ["stack-model.json","second-look.npz","compact.npz","locator.npz","eval-only.txt","reader.npz","glyphs.npz","raster31.npz","training-notice.txt","views.html","regions.html","viewer.html"]
+
+[tool.setuptools.data-files]
+"share/synapse-aec/examples" = ["examples/low31.png"]
+"share/synapse-aec/skills/check-sheet-references" = ["skills/check-sheet-references/SKILL.md"]
+"share/synapse-aec/schemas" = ["schemas/*.schema.json"]
+"share/synapse-aec/examples/pdf" = ["examples/pdf/review-lab.pdf", "examples/pdf/expected.json", "examples/pdf/harbor.pdf", "examples/pdf/site-0009.pdf", "examples/pdf/symbol-review.pdf", "examples/pdf/link-audit.pdf", "examples/pdf/elevations.pdf","examples/pdf/mixed-elevations.pdf","examples/pdf/compact-elevations.pdf","examples/pdf/willow.pdf","examples/pdf/cedar.pdf","examples/pdf/cedar.views.json","examples/pdf/raster-heads.pdf"]
+"share/synapse-aec/skills/review-drawing-pdf" = ["skills/review-drawing-pdf/SKILL.md"]
+"share/synapse-aec/skills/trace-drawing-references" = ["skills/trace-drawing-references/SKILL.md"]
+"share/synapse-aec/examples/harbor-park" = [
+    "examples/harbor-park/sheets.csv", "examples/harbor-park/details.csv",
+    "examples/harbor-park/references.csv", "examples/harbor-park/expected.json",
+]
+"share/synapse-aec/skills/apply-drawing-review" = ["skills/apply-drawing-review/SKILL.md"]
+"share/synapse-aec/skills/audit-pdf-links" = ["skills/audit-pdf-links/SKILL.md"]
+"share/synapse-aec/skills/check-elevation-references" = ["skills/check-elevation-references/SKILL.md"]

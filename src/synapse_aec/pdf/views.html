@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYNAPSE · 视图范围复核</title><style>
+*{box-sizing:border-box}body{margin:0;color:#183739;background:#edf2f0;font:15px/1.65 system-ui,sans-serif}header{background:#103738;color:white;padding:18px 4vw;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{color:#a3d7b8;letter-spacing:.15em}h1{margin:0;font-size:23px}main{max-width:1260px;margin:auto;padding:20px 4vw}button{border:0;background:#cbefc5;color:#143f33;padding:11px 16px;border-radius:7px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}aside{background:#fff3de;color:#743e12;padding:13px;margin:10px 0;border-radius:7px}
+article{background:white;border-radius:12px;padding:16px;margin:15px 0 24px}h2{margin:0;font-size:17px}.plot{position:relative;margin:14px 0}.plot img{display:block;width:100%}.plot button{position:absolute;border-radius:1px;border:2px dashed #b75713;background:#fd782010;padding:0}.plot button:before{content:attr(data-label);position:absolute;top:-2px;right:-2px;color:white;font:13px monospace;background:#9b4006;padding:3px 6px}.plot button[aria-pressed=true]{border:3px solid #047354;background:#04735414}.plot button[aria-pressed=true]:before{background:#047354}.key{display:flex;gap:13px;flex-wrap:wrap}label{padding:5px 10px;background:#edf3ee;border-radius:5px}input{accent-color:#057152}footer{overflow-wrap:anywhere}
+</style><header><div><small>SYNAPSE / M3.0</small><h1>核对跨页引用范围</h1></div><button id="save" disabled>导出已确认的视图</button></header>
+<main><p>请核对虚线框内的标题和引用。点击正确的框或勾选对应编号，绿色表示已确认。框线裁掉内容、包括其他视图或标题错配时，请保持未选中。</p><b id="count"></b><div id="pages"></div><footer id="hash"></footer></main>
+<script>
+const d=__PAYLOAD__,chosen=new Set(),find=id=>document.getElementById(id);
+function node(parent,tag,text){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
+function count(){find('count').textContent='已选 '+chosen.size+' / '+d.views.length+' 个候选视图';find('save').disabled=!chosen.size}
+for(const n of d.pages){
+ const page=node(find('pages'),'article');node(page,'h2','PDF 第 '+n+' 页');
+ const plot=node(page,'div');plot.className='plot';const img=node(plot,'img');img.src='data:image/png;base64,'+d.images[n];img.alt='第 '+n+' 页';
+ const key=node(page,'div');key.className='key';
+ for(const r of d.views.filter(q=>q.page===n)){
+   const [x,y,a,b]=r.box,btn=node(plot,'button'),name='详图 '+r.detail;
+   Object.assign(btn.style,{left:x*100+'%',top:y*100+'%',width:(a-x)*100+'%',height:(b-y)*100+'%'});
+   btn.dataset.label=name;btn.setAttribute('aria-label',name);btn.setAttribute('aria-pressed','false');
+   const label=node(key,'label'),cb=node(label,'input');cb.type='checkbox';label.append(' '+name);
+   btn.onclick=()=>cb.click();cb.onchange=()=>{cb.checked?chosen.add(r):chosen.delete(r);btn.setAttribute('aria-pressed',String(cb.checked));count()}
+ }
+ const skipped=d.skipped.filter(q=>q.page===n).map(q=>q.detail);if(skipped.length)node(page,'aside','未确定范围，需人工复核　'+skipped.join('、'));
+ if(!key.children.length&&!skipped.length)node(page,'aside','本页没有可用的详图标题。');
+}
+count();find('hash').textContent='PDF SHA-256　'+d.sha256;
+find('save').onclick=()=>{const a=document.createElement('a');a.download='views.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({sha256:d.sha256,views:d.views.filter(q=>chosen.has(q))},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)};
+</script></html>
