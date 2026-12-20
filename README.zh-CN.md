@@ -1,6 +1,6 @@
 # SYNAPSE AEC Skills
 
-[English](README.md) · [Public Alpha 0.10.2a3](docs/alpha.md) · [下载](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a3) · [持续集成](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
+[English](README.md) · [Public Alpha 0.10.2a4](docs/alpha.md) · [下载](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a4) · [持续集成](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
 
 用 6 个技能和一个本地命令行工具，从图纸中找出详图引用，对照图面纠正编号，再反查哪些页面引用了该详图。
 
@@ -10,7 +10,9 @@
 
 ## 界面语言
 
-图纸复核、立面索引和视图范围三个离线页面每次打开时默认显示英文。点击页头的 **中文** 切换到中文，点击 **English** 切回英文。切换时会保留当前编辑和选择，关闭前请导出记录。旧 HTML 保留原来的界面，升级后请使用新输出目录重新生成。
+图纸复核、立面索引和视图范围三个离线页面首次打开默认显示英文。点击页头的 **中文** 或 **English** 切换语言。下次打开时，共享同一浏览器本地存储的页面会沿用上次选择。浏览器只保存语言代码，关闭前仍需导出复核记录。
+
+如果浏览器禁用或清除了本地存储，页面会默认显示英文，仍可手动切换。如果浏览器将本地文件分开存储，可能需要为每个文件单独选择一次。升级后请在新目录重新生成 HTML，旧文件不会自动更新。
 
 ## 跑通两页示例
 

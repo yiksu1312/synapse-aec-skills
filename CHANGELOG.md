@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2a4 · Remember viewer language
+
+- Start in English on first use. Save the last language selected in the browser for all three viewers sharing that storage area.
+- Fall back to English if the preference is missing, invalid or inaccessible. Language switching remains available when storage is blocked.
+- Added offline browser checks for reloads, reopening files, switching between viewers and storage restrictions.
+
 ## 0.10.2a3 · Bilingual viewers
 
 - All three offline viewers open in English. Switch to Chinese or back without reloading the page.

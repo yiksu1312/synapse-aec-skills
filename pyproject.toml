@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synapse-aec"
-version = "0.10.2a3"
+version = "0.10.2a4"
 requires-python = ">=3.11"
 description = "Offline cross-sheet detail reference checks for drawing registers"
 readme = "README.md"

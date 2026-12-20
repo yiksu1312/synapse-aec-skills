@@ -1,6 +1,6 @@
 # SYNAPSE AEC Skills
 
-[中文](README.zh-CN.md) · [Public Alpha 0.10.2a3](docs/alpha.md) · [Downloads](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a3) · [CI](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
+[中文](README.zh-CN.md) · [Public Alpha 0.10.2a4](docs/alpha.md) · [Downloads](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a4) · [CI](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
 
 Find a detail reference in a drawing, check it against the visible sheet, save a correction and trace every extracted reference to that detail. Six skill guides work with one local Python CLI.
 
@@ -10,7 +10,9 @@ Find a detail reference in a drawing, check it against the visible sheet, save a
 
 ## Viewer language
 
-The drawing, elevation and view-boundary reviewers open in English. Select **中文** in the header to switch to Chinese, then **English** to switch back. The switch keeps your edits and selections on the current page. Export before closing. Previously generated HTML files still use their original interface. After upgrading, generate new files in a fresh output folder.
+The three offline viewers start in English the first time. Select **中文** or **English** in the header. The next time you open a viewer, it uses your last choice wherever the browser shares local storage. The preference stores only the language code. Export your review before closing.
+
+If the browser blocks or clears local storage, the viewer starts in English and the switch still works. Some browsers isolate local files, so you may need to select a language once per file. After upgrading, regenerate the HTML in a new output folder to use this feature.
 
 ## Try a two-page drawing
 

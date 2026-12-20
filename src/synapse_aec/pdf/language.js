@@ -1,10 +1,22 @@
-// English on every fresh open, even in a Chinese browser or a file:// sandbox.
-// Only bind known interface elements. Never translate the drawing or form values.
+// Share only the interface language across viewers in this browser storage area.
+const languageKey = 'synapse-aec.viewer.language';
+
+function savedLanguage() {
+  try {
+    return localStorage.getItem(languageKey) === 'zh-CN' ? 'zh-CN' : 'en';
+  } catch {
+    // Some browsers block storage for local files.
+    return 'en';
+  }
+}
+
 function tr(en, zh) {
   return document.documentElement.lang === 'zh-CN' ? zh : en;
 }
 
-function bindLanguage(render) {
+// Capture the English labels before the viewer starts rendering dynamic content.
+// Drawing text, edits and exported records are never part of these bindings.
+function prepareLanguage() {
   const button = document.getElementById('language');
   const bindings = [];
   for (const attr of ['text', 'aria-label', 'placeholder', 'alt']) {
@@ -19,12 +31,27 @@ function bindLanguage(render) {
       });
     }
   }
-  button.addEventListener('click', () => {
-    document.documentElement.lang = tr('zh-CN', 'en');
+  return function apply(lang) {
+    document.documentElement.lang = lang;
     button.textContent = tr('中文', 'English');
     button.lang = tr('zh-CN', 'en');
     button.title = tr('Switch to Chinese', '切换为英文');
     for (const update of bindings) update();
+  };
+}
+
+const applyLanguage = prepareLanguage();
+applyLanguage(savedLanguage());
+
+function bindLanguage(render) {
+  document.getElementById('language').addEventListener('click', () => {
+    const lang = tr('zh-CN', 'en');
+    applyLanguage(lang);
     render();
+    try {
+      localStorage.setItem(languageKey, lang);
+    } catch {
+      // Keep the switch usable even if persistence is unavailable.
+    }
   });
 }

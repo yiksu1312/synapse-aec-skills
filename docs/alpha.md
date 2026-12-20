@@ -1,10 +1,12 @@
-# SYNAPSE AEC Skills 0.10.2a3 · Public Alpha
+# SYNAPSE AEC Skills 0.10.2a4 · Public Alpha
 
-The drawing, elevation and view-boundary reviewers now open in English. Select **中文** in the header to switch to Chinese or **English** to switch back. Drafts, choices and the export format are preserved. The viewers work offline and do not store your language choice. Export your work before closing a page.
+**Remembered language** — All three offline viewers use English on first open. Select **中文** or **English** in the header. The browser remembers the last choice across reloads and reopened viewers that share local storage. Only the language code is stored. Export your review before closing.
 
-**Upgrading from 0.10.2a2** — Install the new wheel in your environment, then regenerate the HTML in a fresh output folder. Existing HTML files contain the earlier viewer. Keep the original files and only import reviews that match their extraction.
+When storage is blocked or cleared, the viewer falls back to English. If your browser isolates local files, each file can have its own preference.
 
-三个复核页面默认英文。点击页头的 **中文** 切换为中文，点击 **English** 切回。升级后请在新目录重新生成 HTML。切换语言不会清除正在编辑的内容，关闭前请导出。
+**Upgrade** — Install the new wheel, then regenerate HTML in a fresh output folder. Previous files keep their embedded viewer. Only import reviews that match the extraction.
+
+三个离线复核页面首次默认英文。切换语言后，使用同一浏览器存储的页面会记住上次选择。禁用或清除存储后回到英文。升级后请在新目录重新生成 HTML。
 
 Use six local skills to inspect drawing references, apply corrections and trace a detail back to its referring sheets. The source archive includes a two-sheet fictional example and a recorded viewer walkthrough. The Python wheel includes the CLI, skills, schemas, examples and seven model parameter files.
 
@@ -22,6 +24,6 @@ python -m pip install -c constraints.txt ".[viewer,locate]"
 python scripts/demo.py build/review-lab
 ~~~
 
-For a standalone CLI install, use `python -m pip install "synapse_aec-0.10.2a3-py3-none-any.whl[viewer,locate]"` from the download folder.
+For a standalone CLI install, use `python -m pip install "synapse_aec-0.10.2a4-py3-none-any.whl[viewer,locate]"` from the download folder.
 
-Project materials use Apache-2.0. Retain NOTICE and THIRD_PARTY.md, including Blacktown City Council attribution under CC BY 3.0 AU. See the [English guide](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a3/README.md) or [中文说明](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a3/README.zh-CN.md).
+Project materials use Apache-2.0. Retain NOTICE and THIRD_PARTY.md, including Blacktown City Council attribution under CC BY 3.0 AU. See the [English guide](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a4/README.md) or [中文说明](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a4/README.zh-CN.md).

@@ -5,6 +5,67 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
+async function checkPreference(browser) {
+  const context = await browser.newContext({ locale: "zh-CN", offline: true });
+  const errors = [];
+  context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
+  const key = "synapse-aec.viewer.language";
+  const files = [
+    ["roundtrip/initial/review.html", "图纸复核", "#rule", /详图目录/],
+    ["build/focus/locations.html", "立面索引复核 · 优先队列", "#status", /显示/],
+    ["build/frames/views.html", "核对跨页引用范围", "#count", /已选/],
+  ];
+  const url = file => pathToFileURL(path.resolve(file)).href;
+  const read = page => page.evaluate(k => localStorage.getItem(k), key);
+  for (const [file, title, selector, text] of files) {
+    const page = await context.newPage();
+    await page.goto(url(file));
+    const toggle = page.locator("#language");
+    if (file === files[0][0]) {
+      assert.equal(await read(page), null);
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      await toggle.click();
+    }
+    // A freshly opened file uses the previous viewer's explicit selection.
+    for (const reload of [false, true]) {
+      if (reload) await page.reload();
+      assert.equal(await read(page), "zh-CN");
+      assert.equal(await page.locator("html").getAttribute("lang"), "zh-CN");
+      assert.equal(await toggle.innerText(), "English");
+      assert.equal(await page.locator("h1").innerText(), title);
+      assert.match(await page.locator(selector).innerText(), text);
+    }
+    await toggle.click();
+    await page.reload();
+    assert.equal(await read(page), "en");
+    assert.equal(await toggle.innerText(), "中文");
+    assert.doesNotMatch((await page.locator("body").innerText()).replace("中文", ""), /[一-鿿]/);
+    await toggle.click();
+    await page.close();
+  }
+
+  const page = await context.newPage();
+  await page.goto(url(files[0][0]));
+  assert.equal(await page.locator("h1").innerText(), "图纸复核");
+  await page.evaluate(k => localStorage.setItem(k, "invalid"), key);
+  await page.reload();
+  assert.equal(await page.locator("h1").innerText(), "Drawing review");
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Storage blocked", "SecurityError"); }
+    });
+  });
+  for (const [file, title] of files) {
+    await page.goto(url(file));
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    await page.locator("#language").click();
+    assert.equal(await page.locator("h1").innerText(), title);
+  }
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log("Language preference passed first open, reload, cross-file, reopen and storage fallback checks");
+}
+
 async function check(browser) {
   const page = await browser.newPage({
     locale: "zh-CN", offline: true, viewport: { width: 1280, height: 844 }
@@ -103,5 +164,8 @@ async function check(browser) {
 
 (async () => {
   const browser = await chromium.launch({channel: "chrome"});
-  try { await check(browser); } finally { await browser.close(); }
+  try {
+    await checkPreference(browser);
+    await check(browser);
+  } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

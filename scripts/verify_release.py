@@ -35,7 +35,7 @@ def catalog():
             require(not re.search(r'github_pat_[a-zA-Z0-9_]{30,}|gh[pousr]_[0-9a-zA-Z]{30,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----|[a-zA-Z]:[\\/]+Users[\\/]|/workspace/[s]cratch/|/[h]ome/[^/]+/|/mnt/[d]ata/',data.decode("utf8")),name)
         result[name]=sha256(data).hexdigest()
     require(result["LICENSE"]=="cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30","Apache license")
-    return dict(version="0.10.2a3",channel="public-alpha",license="Apache-2.0",
+    return dict(version="0.10.2a4",channel="public-alpha",license="Apache-2.0",
                 independent_human_review=False,files=result)
 
 def wheel_check(path, catalog):
