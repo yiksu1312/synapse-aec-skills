@@ -6,7 +6,9 @@ Find a detail reference in a drawing, check it against the visible sheet, save a
 
 **For human-assisted review only.** Independent blind review is pending on 8 of 8 pages and all 310 candidates. A green result describes the supplied records. Missing markers, incomplete registers and stale PDF text can hide errors. A qualified reviewer must check the original sheets before making decisions.
 
-![Correcting the fictional sheet reference and tracing it back to page one](docs/review.gif)
+![Correcting 8/L-501 to 3/L-501 on the plan and opening the detail on page two](docs/review-en.gif)
+
+*The walkthrough uses English labels. The 0.10.2a2 viewer ships with Chinese labels.*
 
 ## Try a two-page drawing
 
@@ -40,14 +42,14 @@ Open `build/focus/locations.html` and switch to all candidates. The experimental
 
 Follow the linked files directly or copy the desired skill directories into your host's skill directory. Keep the installed CLI on PATH. The wheel also installs guides and fixtures under `share/synapse-aec` inside the environment.
 
-| Guide | Task | 用途 |
-|---|---|---|
-| [check-sheet-references](skills/check-sheet-references/SKILL.md) | CSV registers | 核对图纸、详图和引用台账 |
-| [review-drawing-pdf](skills/review-drawing-pdf/SKILL.md) | PDF review | 在本地查看证据 |
-| [apply-drawing-review](skills/apply-drawing-review/SKILL.md) | Corrections | 导入复核决定 |
-| [trace-drawing-references](skills/trace-drawing-references/SKILL.md) | Reverse lookup | 反查引用来源 |
-| [audit-pdf-links](skills/audit-pdf-links/SKILL.md) | Link destinations | 核对 PDF 跳转 |
-| [check-elevation-references](skills/check-elevation-references/SKILL.md) | Elevation markers | 筛选立面索引 |
+| Guide | Task |
+|---|---|
+| [check-sheet-references](skills/check-sheet-references/SKILL.md) | Compare references against sheet and detail registers in CSV files. |
+| [review-drawing-pdf](skills/review-drawing-pdf/SKILL.md) | Inspect each reference on the original drawing in a local viewer. |
+| [apply-drawing-review](skills/apply-drawing-review/SKILL.md) | Import review decisions and rerun the checks. |
+| [trace-drawing-references](skills/trace-drawing-references/SKILL.md) | Find the sheets that refer to a detail. |
+| [audit-pdf-links](skills/audit-pdf-links/SKILL.md) | Check where links in the PDF lead. |
+| [check-elevation-references](skills/check-elevation-references/SKILL.md) | Locate elevation markers and check their references. |
 
 ## What the numbers cover
 
