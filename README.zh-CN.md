@@ -46,7 +46,7 @@ synapse-aec locate-heads --focus-plus --pdf examples/pdf/willow.pdf --page 1 --r
 
 | 技能说明 | 任务 | 用途 |
 |---|---|---|
-| [check-sheet-references](skills/check-sheet-references/SKILL.md) | CSV registers | 核对图纸、详图和引用台账 |
+| [check-sheet-references](skills/check-sheet-references/SKILL.md) | CSV registers | 跨专业核对引用台账，汇总多张图纸共同缺失的目标或待补的目录 |
 | [review-drawing-pdf](skills/review-drawing-pdf/SKILL.md) | PDF review | 在本地查看证据 |
 | [apply-drawing-review](skills/apply-drawing-review/SKILL.md) | Corrections | 导入复核决定 |
 | [trace-drawing-references](skills/trace-drawing-references/SKILL.md) | Reverse lookup | 反查引用来源 |

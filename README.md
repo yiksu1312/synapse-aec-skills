@@ -48,7 +48,7 @@ Follow the linked files directly or copy the desired skill directories into your
 
 | Guide | Task |
 |---|---|
-| [check-sheet-references](skills/check-sheet-references/SKILL.md) | Compare references against sheet and detail registers in CSV files. |
+| [check-sheet-references](skills/check-sheet-references/SKILL.md) | Check CSV registers and see which sheets share a missing target or need the same index, even across disciplines. |
 | [review-drawing-pdf](skills/review-drawing-pdf/SKILL.md) | Inspect each reference on the original drawing in a local viewer. |
 | [apply-drawing-review](skills/apply-drawing-review/SKILL.md) | Import review decisions and rerun the checks. |
 | [trace-drawing-references](skills/trace-drawing-references/SKILL.md) | Find the sheets that refer to a detail. |

@@ -21,11 +21,43 @@ def _location(sheet: str, title: str | None, revision: str | None) -> str:
     return " · ".join(parts)
 
 
-def markdown(report: Report) -> str:
+def _shared_targets(report: Report) -> list[str]:
+    sources: dict[tuple[str, str, str, str], set[str]] = {}
+    for r in report.results:
+        if r.status == "PASS" or r.code not in {
+            "SHEET_MISSING", "REGISTER_INCOMPLETE", "INDEX_INCOMPLETE", "DETAIL_MISSING"
+        }:
+            continue
+        # A missing sheet or index needs one follow-up even across different details.
+        detail = r.target_detail if r.code == "DETAIL_MISSING" else ""
+        key = (r.status, r.code, r.target_sheet, detail)
+        sources.setdefault(key, set()).add(r.source_sheet)
+
+    groups = [key for key, sheets in sources.items() if len(sheets) > 1]
+    if not groups:
+        return []
+    groups.sort(key=lambda key: (-len(sources[key]), key))
+    lines = ["## Shared targets", ""]
+    for key in groups[:5]:
+        status, code, sheet, detail = key
+        target = f"{detail}/{sheet}" if detail else sheet
+        sheets = sorted(sources[key])
+        examples = ", ".join(map(_escape, sheets[:3]))
+        more = f" (+{len(sheets) - 3} more)" if len(sheets) > 3 else ""
+        lines.append(f"- **{status}** {code} · {_escape(target)} · "
+                     f"{len(sheets)} source sheets · {examples}{more}")
+    if len(groups) > 5:
+        lines += ["", f"Showing 5 of {len(groups)} groups. All references are listed below."]
+    return lines + [""]
+
+
+def markdown(report: Report, *, shared_targets: bool = False) -> str:
     declaration = "declared complete" if report.complete_register else "completeness unconfirmed"
     lines = ["# Cross-sheet reference review", "", report.scope,
              f"Register **{declaration}**. A match does not establish suitability.", "",
              " · ".join(f"**{k}** {v}" for k, v in report.summary.items()), ""]
+    if shared_targets:
+        lines.extend(_shared_targets(report))
     for warning in report.warnings:
         lines += [f"> **{warning}**", ""]
     for dup in report.duplicates:

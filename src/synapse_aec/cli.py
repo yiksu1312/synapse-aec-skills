@@ -307,7 +307,7 @@ def main(argv=None) -> int:
             return 0
         report = check_references(reg, load_references(args.references))
         _write({args.out_dir / "report.json": report.model_dump_json(indent=2) + "\n",
-                args.out_dir / "report.md": markdown(report)},
+                args.out_dir / "report.md": markdown(report, shared_targets=True)},
                [*inputs, args.references], args.overwrite)
         return _summary(report, args.fail_on_findings)
     except InputError as exc:

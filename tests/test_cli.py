@@ -76,6 +76,57 @@ class CLI(unittest.TestCase):
         self.assertEqual(data["summary"], dict(PASS=3, FAIL=1, UNKNOWN=3))
         self.assertEqual(data["results"][2]["code"], "REGISTER_INCOMPLETE")
 
+    def csv_report(self, rows, *flags):
+        for table, data in (
+            ("sheets", ["C-101,Grading,B,false", "S-201,Framing,B,false",
+                        "M-101,Mechanical,A,false", "E-201,Power,B,false",
+                        "P-101,Plumbing,A,false", "S-501,Footings,B,true",
+                        "M-502,Supports,B,false"]),
+            ("details", ["S-501,07,Equipment pad"]),
+            ("references", [f"R{i},{row}" for i, row in enumerate(rows, 1)]),
+        ):
+            name = table + ".csv"
+            header = (DEMO / name).read_text(encoding="utf8").splitlines()[0]
+            (self.base.parent / name).write_text("\n".join([header, *data]), encoding="utf8")
+        self.cli(0, "check-references", "--sheets", "sheets.csv", "--details", "details.csv",
+                 "--references", "references.csv", "--out-dir", self.base, "--overwrite", *flags)
+        md = (self.base / "report.md").read_text(encoding="utf8")
+        return md.partition("| ID | Source |")[0], json.loads((self.base / "report.json").read_bytes())
+
+    def test_shared_targets_across_disciplines(self):
+        rows = ["M-101,S-501,7,7/S-501", "E-201,S-501,7,7/S-501",
+                "P-101,M-502,1,1/M-502", "S-201,M-502,2,2/M-502",
+                "C-101,E-601,2,2/E-601", "M-101,E-601,3,3/E-601"]
+        partial, data = self.csv_report(rows)
+        self.assertEqual(data["summary"], {"PASS": 0, "FAIL": 2, "UNKNOWN": 4})
+        for term in ("7/S-501", "DETAIL_MISSING", "INDEX_INCOMPLETE", "REGISTER_INCOMPLETE"):
+            self.assertIn(term, partial)
+        complete, data = self.csv_report(rows, "--complete-register")
+        self.assertEqual(data["summary"], {"PASS": 0, "FAIL": 4, "UNKNOWN": 2})
+        self.assertIn("SHEET_MISSING", complete)
+        self.assertNotIn("REGISTER_INCOMPLETE", complete)
+        self.assertEqual(complete, self.csv_report(rows[::-1], "--complete-register")[0])
+
+    def test_distinct_sources_and_exact_detail_ids(self):
+        heading, data = self.csv_report([
+            "C-101,S-501,7,7/S-501", "c-101,S-501,7,7/S-501",
+            "M-101,S-501,07,07/S-501", "S-201,S-501,07,07/S-501",
+            "P-101,S-501,007,007/S-501", "E-201,S-501,7,07/S-501",
+        ])
+        self.assertEqual(data["summary"], {"PASS": 2, "FAIL": 3, "UNKNOWN": 1})
+        self.assertNotIn("S-501", heading)
+
+    def test_shared_targets_are_bounded_and_keep_evidence(self):
+        rows = [f"{s},C-50{n},2,2/C-50{n}"
+                for n in range(6) for s in ("P-101", "E-201")]
+        rows += [f"{s},C-505,9,9/C-505" for s in ("S-201", "M-101", "m-101")]
+        heading, data = self.csv_report(rows)
+        self.assertIn("5 of 6", heading)
+        self.assertIn("C-505 · 4 source sheets · E-201, M-101, P-101 (+1 more)", heading)
+        self.assertNotIn("C-504", heading)
+        self.assertEqual(len(data["results"]), len(rows))
+        self.assertIn("C-504", (self.base / "report.md").read_text(encoding="utf8"))
+
     def test_unknown_only(self):
         refs = self.base.parent / "partial.csv"
         rows = (DEMO / "references.csv").read_bytes().splitlines()

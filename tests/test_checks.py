@@ -36,6 +36,18 @@ class Checks(unittest.TestCase):
         with path.open("a", encoding="utf-8") as file:
             file.write(row + "\n")
 
+    def test_csv_summary_escapes_sources_and_is_opt_in(self):
+        self.append(self.s, "<i>|,Test,A,false")
+        self.append(self.r, "EX,<i>|,L-501,7,7/L-501")
+        report = self.report()
+        before = report.model_dump_json()
+        normal = markdown(report)
+        grouped = markdown(report, shared_targets=True)
+        self.assertNotIn("## Shared targets", normal)
+        self.assertIn("&#60;I&#62;&#124;", grouped.split("| ID |")[0])
+        self.assertNotIn("<I>|", grouped)
+        self.assertEqual(report.model_dump_json(), before)
+
     def test_gold(self):
         gold = json.loads((DEMO / "expected.json").read_text())
         for complete, mode in [(True, "complete"), (False, "partial")]:
