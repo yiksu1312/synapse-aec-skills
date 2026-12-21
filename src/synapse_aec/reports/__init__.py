@@ -51,11 +51,14 @@ def _shared_targets(report: Report) -> list[str]:
     return lines + [""]
 
 
-def markdown(report: Report, *, shared_targets: bool = False) -> str:
+def markdown(report: Report, *, shared_targets: bool = False, changes: list[str] | None = None) -> str:
     declaration = "declared complete" if report.complete_register else "completeness unconfirmed"
     lines = ["# Cross-sheet reference review", "", report.scope,
              f"Register **{declaration}**. A match does not establish suitability.", "",
              " · ".join(f"**{k}** {v}" for k, v in report.summary.items()), ""]
+    if changes:
+        lines.extend(changes)
+        lines += ["## Current issue", ""]
     if shared_targets:
         lines.extend(_shared_targets(report))
     for warning in report.warnings:

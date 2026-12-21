@@ -1,12 +1,16 @@
 # SYNAPSE AEC Skills
 
-[English](README.md) · [Public Alpha 0.10.2a4](docs/alpha.md) · [下载](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a4) · [持续集成](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
+[English](README.md) · [Public Alpha 0.10.2a5](docs/alpha.md) · [下载](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a5) · [持续集成](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
 
 用 6 个技能和一个本地命令行工具，从图纸中找出详图引用，对照图面纠正编号，再反查哪些页面引用了该详图。
 
 **仅供人工辅助复核。真人盲审完成 0/8 页、0/310 个候选。** PASS 只表示当前记录匹配。漏识别、台账不全和过期文字层都可能掩盖错误。请由专业人员核对原图，不能据此认定图纸合规、施工放行或审图完成。
 
 ![用虚构图纸纠正编号并反查引用](docs/review.gif)
+
+## 对比两版图纸引用
+
+用 `check-references` 检查当前版 CSV，指定新输出目录。若两版属于同一项目且引用编号稳定，追加 `--previous-report previous/report.json`。在 `report.md` 查看新增、持续和已解决的问题，以及哪些图纸指向同一个缺失目标。消失或改指其他目标的编号不会计为修复。[示例和适用范围](docs/alpha.md)
 
 ## 界面语言
 

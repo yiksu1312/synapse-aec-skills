@@ -25,6 +25,8 @@ def _args(argv):
             p.add_argument("--out", required=True, type=Path)
         else:
             p.add_argument("--references", required=True, type=Path)
+            p.add_argument("--previous-report", type=Path, metavar="PATH",
+                           help="Compare stable IDs with an earlier check-references report.json from the same project.")
             p.add_argument("--out-dir", required=True, type=Path)
             p.add_argument("--fail-on-findings", action="store_true",
                            help="Exit 3 after writing if any reference has status FAIL.")
@@ -306,8 +308,13 @@ def main(argv=None) -> int:
             print(f"Sheets {len(reg.sheets)} | Details {len(reg.details)} | Duplicate keys {len(reg.duplicates)}")
             return 0
         report = check_references(reg, load_references(args.references))
+        changes = None
+        if args.previous_report is not None:
+            from .reports.revisions import comparison
+            inputs.append(args.previous_report)
+            changes = comparison(args.previous_report, report)
         _write({args.out_dir / "report.json": report.model_dump_json(indent=2) + "\n",
-                args.out_dir / "report.md": markdown(report, shared_targets=True)},
+                args.out_dir / "report.md": markdown(report, shared_targets=True, changes=changes)},
                [*inputs, args.references], args.overwrite)
         return _summary(report, args.fail_on_findings)
     except InputError as exc:

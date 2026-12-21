@@ -1,12 +1,16 @@
 # SYNAPSE AEC Skills
 
-[中文](README.zh-CN.md) · [Public Alpha 0.10.2a4](docs/alpha.md) · [Downloads](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a4) · [CI](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
+[中文](README.zh-CN.md) · [Public Alpha 0.10.2a5](docs/alpha.md) · [Downloads](https://github.com/yiksu1312/synapse-aec-skills/releases/tag/v0.10.2a5) · [CI](https://github.com/yiksu1312/synapse-aec-skills/actions/workflows/alpha.yml)
 
 Find a detail reference in a drawing, check it against the visible sheet, save a correction and trace every extracted reference to that detail. Six skill guides work with one local Python CLI.
 
 **For human-assisted review only.** Independent blind review is pending on 8 of 8 pages and all 310 candidates. A green result describes the supplied records. Missing markers, incomplete registers and stale PDF text can hide errors. A qualified reviewer must check the original sheets before making decisions.
 
 ![Correcting 8/L-501 to 3/L-501 on the plan and opening the detail on page two](docs/review-en.gif)
+
+## Compare two drawing issues
+
+Run `check-references` on the current CSVs with a fresh output folder. Add `--previous-report previous/report.json` for the same project with stable reference IDs. In `report.md`, see which references still fail, which now match and which sheets share a problem. Missing or reassigned IDs never count as fixes. [Example and limits](docs/alpha.md)
 
 ## Viewer language
 

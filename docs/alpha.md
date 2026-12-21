@@ -1,12 +1,16 @@
-# SYNAPSE AEC Skills 0.10.2a4 · Public Alpha
+# SYNAPSE AEC Skills 0.10.2a5 · Public Alpha
 
-**Remembered language** — All three offline viewers use English on first open. Select **中文** or **English** in the header. The browser remembers the last choice across reloads and reopened viewers that share local storage. Only the language code is stored. Export your review before closing.
+**Revision comparison** — Check the current issue as usual and optionally supply the previous CSV report. Use separate exports from the same project with stable `reference_id` values. The tool cannot verify project identity or compare PDF geometry.
 
-When storage is blocked or cleared, the viewer falls back to English. If your browser isolates local files, each file can have its own preference.
+~~~sh
+synapse-aec check-references --sheets current/sheets.csv --details current/details.csv --references current/references.csv --previous-report previous/report.json --out-dir checked-current
+~~~
 
-**Upgrade** — Install the new wheel, then regenerate HTML in a fresh output folder. Previous files keep their embedded viewer. Only import reviews that match the extraction.
+Read `checked-current/report.md` for new and persistent failures, resolved references and items needing review. Only FAIL → PASS on the same source sheet, target sheet and detail counts as resolved. A missing ID means “Not listed”. Changes in register coverage can reveal new failures. The JSON and exit code describe the current issue alone.
 
-三个离线复核页面首次默认英文。切换语言后，使用同一浏览器存储的页面会记住上次选择。禁用或清除存储后回到英文。升级后请在新目录重新生成 HTML。
+**Shared targets** — When several sheets point to the same missing target or need the same index, the report groups the follow-up. The full list stays in `report.json`.
+
+本版在原有 CSV 核查中增加跨专业共同问题汇总。传入同一项目、引用编号稳定的上版报告即可对比两版。仅来源图、目标图和详图号均相同且从 FAIL 变为 PASS 的记录计为已解决。缺项和换号须人工复核，不比较 PDF 图形。
 
 Use six local skills to inspect drawing references, apply corrections and trace a detail back to its referring sheets. The source archive includes a two-sheet fictional example and a recorded viewer walkthrough. The Python wheel includes the CLI, skills, schemas, examples and seven model parameter files.
 
@@ -24,6 +28,6 @@ python -m pip install -c constraints.txt ".[viewer,locate]"
 python scripts/demo.py build/review-lab
 ~~~
 
-For a standalone CLI install, use `python -m pip install "synapse_aec-0.10.2a4-py3-none-any.whl[viewer,locate]"` from the download folder.
+For a standalone CLI install, use `python -m pip install "synapse_aec-0.10.2a5-py3-none-any.whl[viewer,locate]"` from the download folder.
 
-Project materials use Apache-2.0. Retain NOTICE and THIRD_PARTY.md, including Blacktown City Council attribution under CC BY 3.0 AU. See the [English guide](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a4/README.md) or [中文说明](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a4/README.zh-CN.md).
+Project materials use Apache-2.0. Retain NOTICE and THIRD_PARTY.md, including Blacktown City Council attribution under CC BY 3.0 AU. See the [English guide](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a5/README.md) or [中文说明](https://github.com/yiksu1312/synapse-aec-skills/blob/v0.10.2a5/README.zh-CN.md).

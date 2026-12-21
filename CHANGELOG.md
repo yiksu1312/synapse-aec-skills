@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2a5 · Revision comparison and shared targets
+
+- Compare CSV reference checks with an earlier report using stable IDs. Only a FAIL that becomes PASS on the same source and target counts as resolved.
+- Highlight missing targets and incomplete indexes shared by multiple sheets. The JSON format and current issue exit codes stay the same.
+- Keep the six existing skills, PDF processing and blind review materials unchanged in scope.
+
 ## 0.10.2a4 · Remember viewer language
 
 - Start in English on first use. Save the last language selected in the browser for all three viewers sharing that storage area.
